@@ -10,6 +10,7 @@ Bilingual engineering portfolio (`EN` / `VI`) served on **Cloudflare Workers Sta
 - `public/_headers` — CSP, security headers, cache policy, and CV PDF `Content-Disposition` headers.
 - `src/worker.js` & `wrangler.jsonc` — Cloudflare Workers Static Assets handler with `405` / `404` handling and legacy asset aliases.
 - `tests/portfolio.test.mjs` — Contract tests for i18n parity, links, assets, and CSS regression guards.
+- `scripts/generate_cv.py` — ReportLab generator producing the aligned 2-page EN & VI CV PDFs in `public/cv/`.
 
 ## Verify
 

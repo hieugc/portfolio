@@ -128,7 +128,7 @@ const vi = {
   shtpTitle: "Khu Công nghệ cao TP.HCM — Quản lý nội dung",
   skillsTitle: "Kỹ năng chuyên môn",
   skip: "Bỏ qua đến nội dung",
-  summary: "Tôi có hơn 2 năm kinh nghiệm phát triển ứng dụng .NET cho doanh nghiệp và cơ quan nhà nước. Tại Vũ Thảo, tôi xây dựng giao diện bằng React và TypeScript. Các dự án của tôi gồm hệ thống hỏi đáp báo chí, đối soát chứng từ chuyến bay và tra cứu tài liệu.",
+  summary: "Kỹ sư phần mềm với hơn 2 năm kinh nghiệm xây dựng hệ thống .NET, tối ưu truy vấn SQL/API và phát triển giao diện React/TypeScript cho doanh nghiệp và cơ quan nhà nước, kết hợp tích hợp AI/OCR thực tế. Sẵn sàng học nhanh, nhận trách nhiệm và đóng góp sản phẩm ổn định ngay cùng đội ngũ.",
   tagBusinessRules: "Quy tắc nghiệp vụ",
   tagDatabaseQueries: "Truy vấn CSDL",
   tagDocumentAI: "AI tài liệu",
