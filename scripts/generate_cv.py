@@ -221,7 +221,7 @@ CV_EN = {
     "tv_sub2_bullets": [
         "Refactored a .NET Core MVC application with the Repository Pattern so web and API layers share data access logic.",
         "Built DotNetNuke modules for the Saigon Hi-Tech Park portal and optimized Ruby on Rails and MySQL queries for a telecom station map.",
-        "Developed Flutter MVVM prototypes distributed via TestFlight and Google Play Console.",
+        "Developed Flutter MVVM prototypes, including a nursing checklist app, and distributed builds via TestFlight and Google Play Console.",
     ],
     "projects_title": "PERSONAL PROJECTS",
     "bf_heading": "BusinessForge | .NET and React application generator",
@@ -238,10 +238,8 @@ CV_EN = {
     "dm_url_label": "github.com/hieugc/docmind-rag",
     "dm_url": "https://github.com/hieugc/docmind-rag",
     "dm_bullets": [
-        "Built an ASP.NET Core 10 REST API with EF Core and PostgreSQL 17 using SKIP LOCKED renewable leases for concurrent uploads, atomic document-version replacement, and tenant-isolated Local/S3 storage.",
-        "Implemented a 4-stage resumable LayoutDecoupledVision PDF pipeline (Poppler -> DocLayout-YOLO ONNX -> XY-Cut ordering -> batched Vision OCR with SHA-256 cache), 3-role AI routing, and fail-fast /health/ready checks.",
-        "Built tree-aware PostgreSQL ltree, pgvector HNSW, and Vietnamese unaccent GIN search with Full-Context 40k fast path and deterministic spreadsheet aggregation, achieving <b>92.3% Recall@3</b> vs. 76.9% vector-only across 13 multi-format queries.",
-        "Developed a React 19 / Next.js 16 SSE interface linking answers to exact PDF bounding boxes, Excel rows and XML XPaths; verified with <b>315 checks</b> (87 unit, 205 PostgreSQL integration, 23 frontend) and GitHub Actions CI passing on main.",
+        "Built an ASP.NET Core 10 and PostgreSQL 17 document question-answering service with resumable OCR, concurrent background jobs and tenant-isolated storage.",
+        "Combined Vietnamese full-text and vector search, retrieving relevant evidence in the top 3 for <b>12 of 13 test queries</b> (vs. 10 of 13 with vector search alone). Linked answers to exact PDF regions, Excel rows and XML paths.",
     ],
     "edu_title": "EDUCATION",
     "edu_school": "Ho Chi Minh City University of Technology (HCMUT)",
@@ -316,7 +314,7 @@ CV_VI = {
     "tv_sub2_bullets": [
         "Tái cấu trúc ứng dụng .NET Core MVC theo Repository Pattern để web và API dùng chung logic truy cập dữ liệu.",
         "Xây dựng mô-đun DotNetNuke cho cổng Khu Công nghệ cao TP.HCM và tối ưu truy vấn Ruby on Rails, MySQL cho bản đồ trạm viễn thông.",
-        "Phát triển bản thử nghiệm Flutter theo MVVM phân phối qua TestFlight và Google Play Console.",
+        "Phát triển bản thử nghiệm Flutter theo MVVM, gồm ứng dụng bảng kiểm điều dưỡng; phân phối bản dựng qua TestFlight và Google Play Console.",
     ],
     "projects_title": "DỰ ÁN CÁ NHÂN",
     "bf_heading": "BusinessForge | Công cụ sinh ứng dụng .NET và React",
@@ -333,10 +331,8 @@ CV_VI = {
     "dm_url_label": "github.com/hieugc/docmind-rag",
     "dm_url": "https://github.com/hieugc/docmind-rag",
     "dm_bullets": [
-        "Xây dựng REST API bằng ASP.NET Core 10, EF Core và PostgreSQL 17, dùng SKIP LOCKED với cơ chế gia hạn lease để xử lý upload song song, thay thế phiên bản chỉ mục nguyên tử và tách lưu trữ Local/S3 theo tenant.",
-        "Triển khai pipeline PDF LayoutDecoupledVision 4 giai đoạn có phục hồi (Poppler -> DocLayout-YOLO ONNX -> sắp xếp XY-Cut -> Vision OCR theo lô với cache SHA-256), định tuyến AI 3 vai trò và kiểm tra sẵn sàng /health/ready.",
-        "Xây dựng tìm kiếm theo cây PostgreSQL ltree, pgvector HNSW và GIN không dấu tiếng Việt kèm lối tắt Full-Context 40k và tổng hợp bảng tính xác định, đạt <b>Recall@3 92,3%</b> (so với 76,9% chỉ dùng vector trên 13 câu hỏi đa định dạng).",
-        "Phát triển giao diện React 19 / Next.js 16 SSE gắn câu trả lời với đúng bounding box PDF, dòng Excel và XML XPath; xác thực bằng <b>315 kiểm thử</b> (87 unit, 205 kiểm thử tích hợp PostgreSQL, 23 kiểm tra frontend) và vượt qua kiểm tra CI trên GitHub Actions (nhánh main).",
+        "Xây dựng dịch vụ hỏi đáp tài liệu bằng ASP.NET Core 10 và PostgreSQL 17, với OCR có thể chạy tiếp sau lỗi, xử lý tác vụ nền song song và tách lưu trữ theo tenant.",
+        "Kết hợp tìm kiếm toàn văn tiếng Việt và vector: <b>12/13 truy vấn thử nghiệm</b> tìm được bằng chứng phù hợp trong 3 kết quả đầu (so với 10/13 khi chỉ dùng vector). Dẫn nguồn đến đúng vùng PDF, dòng Excel và đường dẫn XML.",
     ],
     "edu_title": "HỌC VẤN",
     "edu_school": "Trường Đại học Bách khoa, ĐHQG TP.HCM",
