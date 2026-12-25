@@ -186,7 +186,7 @@ nav a.active:after {
 
 .profile {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 32%;
+  grid-template-columns: minmax(0, 1fr) 34%;
   align-items: center;
   column-gap: 6%;
   row-gap: 0;
@@ -250,8 +250,8 @@ h1 {
   grid-column: 2;
   margin: 0;
   justify-self: center;
-  width: 87%;
-  max-width: 280px;
+  width: 92%;
+  max-width: 320px;
   border-radius: 50%;
   background: #ffffff;
   padding: 7px;
@@ -914,7 +914,7 @@ summary:hover h3 {
 
   .profile {
     column-gap: 4%;
-    grid-template-columns: minmax(0, 1fr) 29%;
+    grid-template-columns: minmax(0, 1fr) 31%;
   }
 
   .intro {
@@ -949,15 +949,15 @@ summary:hover h3 {
   }
 
   .profile {
-    grid-template-columns: minmax(0, 1fr) 26%;
+    grid-template-columns: minmax(0, 1fr) 29%;
     column-gap: 3%;
     padding-bottom: 30px;
   }
 
   .portrait-frame {
     grid-row: 1;
-    width: 94%;
-    max-width: 140px;
+    width: 96%;
+    max-width: 165px;
     padding: 3px;
   }
 

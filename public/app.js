@@ -128,7 +128,7 @@ const vi = {
   shtpTitle: "Khu Công nghệ cao TP.HCM — Quản lý nội dung",
   skillsTitle: "Kỹ năng chuyên môn",
   skip: "Bỏ qua đến nội dung",
-  summary: "Kỹ sư phần mềm với hơn 2 năm kinh nghiệm xây dựng hệ thống .NET, tối ưu truy vấn SQL/API và phát triển giao diện React/TypeScript cho doanh nghiệp và cơ quan nhà nước, kết hợp tích hợp AI/OCR thực tế. Sẵn sàng học nhanh, nhận trách nhiệm và đóng góp sản phẩm ổn định ngay cùng đội ngũ.",
+  summary: "Kỹ sư phần mềm với gần 3 năm kinh nghiệm xây dựng hệ thống .NET, tối ưu truy vấn SQL/API và phát triển giao diện React/TypeScript cho doanh nghiệp và cơ quan nhà nước, kết hợp tích hợp AI/OCR thực tế. Sẵn sàng học nhanh, nhận trách nhiệm và đóng góp sản phẩm ổn định ngay cùng đội ngũ.",
   tagBusinessRules: "Quy tắc nghiệp vụ",
   tagDatabaseQueries: "Truy vấn CSDL",
   tagDocumentAI: "AI tài liệu",

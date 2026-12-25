@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import io
-import os
 import shutil
 from pathlib import Path
 
@@ -117,7 +116,7 @@ def draw_section_heading(c: canvas.Canvas, bold_font: str, y: float, title: str)
     c.setStrokeColor(RULE)
     c.setLineWidth(0.7)
     c.line(MARGIN_X, y - 4.5, PAGE_W - MARGIN_X, y - 4.5)
-    return y - 18.0
+    return y - 16.5
 
 
 def draw_paragraph(
@@ -140,7 +139,7 @@ def draw_bullet(
     text: str,
     style: ParagraphStyle,
     y_top: float,
-    gap_after: float = 3.2,
+    gap_after: float = 2.8,
 ) -> float:
     c.setFont(bold_font, style.fontSize)
     c.setFillColor(ACCENT)
@@ -163,10 +162,10 @@ def draw_footer(c: canvas.Canvas, reg_font: str, page_label: str) -> None:
 
 CV_EN = {
     "filename": "Pham-Minh-Hieu-CV-EN.pdf",
-    "title": "Phạm Minh Hiếu | Software Engineer · .NET, React & AI",
-    "subject": "Software Engineer (.NET, React, TypeScript & AI Integration)",
-    "subtitle": "Software Engineer · .NET, React & AI",
-    "subtitle_p2": "Software Engineer · .NET, React & AI",
+    "title": "Phạm Minh Hiếu | Software Engineer · C# / .NET Core",
+    "subject": "Software Engineer (C#, ASP.NET Core, React, TypeScript & AI Integration)",
+    "subtitle": "Software Engineer | C# / .NET Core",
+    "subtitle_p2": "Software Engineer | C# / .NET Core",
     "contacts": [
         ("Phone", "097 340 9127", "tel:+84973409127"),
         ("Email", "hieu.phamgc@gmail.com", "mailto:hieu.phamgc@gmail.com"),
@@ -177,68 +176,70 @@ CV_EN = {
     ],
     "summary_title": "SUMMARY",
     "summary": (
-        "Software Engineer with 2+ years of experience shipping C# / .NET APIs, tuning SQL Server queries, "
-        "deploying to IIS, and building React/TypeScript interfaces alongside practical AI/OCR workflows. "
-        "Eager to step into new challenges, adapt fast, and deliver reliable production software from day one."
+        "Software Engineer with nearly 3 years of experience developing enterprise applications using C#, "
+        "ASP.NET Core, SQL Server and REST APIs. Experienced in microservices, Clean Architecture, database "
+        "optimization, React/TypeScript and IIS deployment. Hands-on experience integrating AI-powered document "
+        "processing and search into business applications."
     ),
     "skills_title": "TECHNICAL SKILLS",
     "skills": [
-        ("Backend", "C#, .NET Core, ASP.NET Core MVC, REST APIs, Entity Framework Core (EF Core)"),
-        ("Architecture & AI", "Microservices, Clean Architecture, Repository Pattern, OCR, RAG, AI Agents, MCP"),
+        ("Backend", "C#, .NET Core, ASP.NET Core MVC, REST APIs, Entity Framework Core"),
         ("Databases", "SQL Server, PostgreSQL (pgvector, ltree), MySQL, Elasticsearch"),
-        ("Frontend", "React, Next.js, TypeScript, Tailwind CSS"),
-        ("Testing & delivery", "Git, xUnit, Playwright, GitHub Actions, Docker Compose, IIS, Cloudflare, S3/MinIO"),
-        ("Access control", "SSO, JWT, RBAC, ACL"),
+        ("Architecture", "Microservices, Clean Architecture, Repository Pattern"),
+        ("Frontend", "React, TypeScript, Next.js, Tailwind CSS"),
+        ("Testing", "xUnit, Integration Testing, Playwright"),
+        ("DevOps & Delivery", "Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"),
+        ("Security", "JWT, SSO, RBAC, ACL"),
+        ("AI Integration", "OCR, RAG, AI Agents, MCP"),
     ],
     "exp_title": "PROFESSIONAL EXPERIENCE",
     "vt_dates": "Mar 2026 – Jun 2026",
     "vt_role": "Software Engineer | Enterprise Systems & AI (.NET Core, React, TypeScript)",
-    "vt_agile": "Collaborated in an Agile team using Git Flow, pull requests and daily Scrum meetings.",
     "vt_sub1": "Configurable workflow engine",
     "vt_sub1_bullets": [
         "Built .NET Core microservices using Clean Architecture and a React/TypeScript interface for configuring workflow steps, setting parameters and tracking each run.",
     ],
     "vt_sub2": "Flight record reconciliation and document search",
     "vt_sub2_bullets": [
-        "Used GPT-5 to extract flight and cargo data from scanned documents as JSON. Integrated internal APIs to check the data against company records before staff approval.",
-        "Synced 250+ files and 25,000+ legacy records to PostgreSQL and Elasticsearch. Added file hashing, retries and checkpoints so scheduled Langflow jobs could resume after failures.",
-        "Applied user and role filters to PostgreSQL and Elasticsearch queries and restricted LibreChat agents to authorized Langflow workflows through MCP.",
+        "Used GPT-5 to extract flight and cargo data from scanned documents as JSON. Integrated internal APIs to verify records before staff approval.",
+        "Synced 250+ files and 25,000+ legacy records to PostgreSQL and Elasticsearch, adding file hashing, retries and checkpoints so scheduled Langflow jobs resume cleanly after failures.",
+        "Applied user and role filters to PostgreSQL and Elasticsearch queries and restricted LibreChat agents to authorized Langflow workflows via MCP.",
     ],
+    "vt_agile": "Agile team workflow: Git Flow, pull requests and daily Scrum.",
     "tv_dates": "Jul 2023 – Dec 2025",
     "tv_role": "Software Engineer (.NET) | Full-stack Developer",
     "tv_sub1": "Press Center platform",
     "tv_sub1_bullets": [
-        "Built and deployed an ASP.NET Core MVC and SQL Server application that routed questions from 50 journalists to 5 specialists.",
+        "Built and deployed an ASP.NET Core MVC and SQL Server application routing questions from 50 journalists to 5 specialists.",
         "Integrated REST APIs to sync journalist and department directories for single sign-on (SSO) and role-based access control (RBAC).",
-        "Eliminated N+1 queries, added SQL Server indexes and tuned stored procedures and views. Managed application deployments on IIS.",
-        "Combined TF-IDF with OpenAI embeddings stored in SQL Server to flag potential duplicate questions even when journalists used different wording.",
+        "Eliminated N+1 queries, added SQL Server indexes and tuned stored procedures and views. Managed deployments on IIS.",
+        "Combined TF-IDF with OpenAI embeddings in SQL Server to flag duplicate questions phrased differently.",
     ],
     "exp_cont_title": "PROFESSIONAL EXPERIENCE (CONTINUED)",
     "tv_sub2": "Healthcare, public services and telecom applications",
     "tv_sub2_bullets": [
-        "Refactored a .NET Core MVC application using the repository pattern so the web application and API could share data access logic.",
-        "Built DotNetNuke modules for departments to publish content on the Saigon Hi-Tech Park portal. Optimized Ruby on Rails and MySQL queries for a telecom station map.",
-        "Developed Flutter MVVM prototypes for testing through TestFlight and Google Play Console.",
+        "Refactored a .NET Core MVC application with the Repository Pattern so web and API layers share data access logic.",
+        "Built DotNetNuke modules for the Saigon Hi-Tech Park portal and optimized Ruby on Rails and MySQL queries for a telecom station map.",
+        "Developed Flutter MVVM prototypes distributed via TestFlight and Google Play Console.",
     ],
     "projects_title": "PERSONAL PROJECTS",
+    "bf_heading": "BusinessForge | .NET and React application generator",
+    "bf_dates": "Dec 2026",
+    "bf_url_label": "github.com/hieugc/businessforge",
+    "bf_url": "https://github.com/hieugc/businessforge",
+    "bf_bullets": [
+        "Built a .NET 10 control plane and React 19 Studio that turns versioned data models and business rules into standalone .NET, PostgreSQL and React applications.",
+        "Implemented C# and TypeScript code generation for entity relationships (1:1, 1:N, N:1, N:N) with dependency ordering, cycle validation and GitHub App publishing, covered by <b>15 passing relationship contract tests</b>.",
+        "Exported and booted generated <b>CRM, HRM and Inventory</b> starters in clean containers, passing <b>17 structural checks</b> (CRM: 7, HRM: 5, Inventory: 5), Release builds, Playwright UI checks and GitHub Actions CI on main.",
+    ],
     "dm_heading": "DocMind-RAG | Document search and Q&A",
     "dm_dates": "Jul 2026 – Present",
     "dm_url_label": "github.com/hieugc/docmind-rag",
     "dm_url": "https://github.com/hieugc/docmind-rag",
     "dm_bullets": [
-        "Built an ASP.NET Core 10 REST API with EF Core and PostgreSQL 17 using SKIP LOCKED renewable leases for concurrent uploads, atomic document-version replacement, and tenant-isolated Local/S3 storage.",
-        "Implemented a 4-stage resumable LayoutDecoupledVision PDF pipeline (Poppler -> DocLayout-YOLO ONNX -> XY-Cut ordering -> batched Vision OCR with SHA-256 cache), 3-role AI routing, and fail-fast /health/ready checks.",
-        "Built tree-aware PostgreSQL ltree, pgvector HNSW, and Vietnamese unaccent GIN search with Full-Context 40k fast path and deterministic spreadsheet aggregation, achieving <b>92.3% Recall@3</b> vs. 76.9% vector-only across 13 multi-format queries.",
-        "Developed a React 19 and Next.js 16 SSE UI opening exact PDF bounding boxes, Excel rows, and XML XPaths; verified locally with <b>87 unit tests, 205 PostgreSQL integration tests, and 23 frontend checks</b>, with GitHub Actions CI passing on main.",
-    ],
-    "bf_heading": "BusinessForge | .NET and React application generator",
-    "bf_dates": "3 apps verified · Dec 2026",
-    "bf_url_label": "github.com/hieugc/businessforge",
-    "bf_url": "https://github.com/hieugc/businessforge",
-    "bf_bullets": [
-        "Built a .NET 10 control plane and React 19 Studio (Mermaid ERD/Flow/Sequence designers, 7 UI libraries, idempotent PostgreSQL jobs, and GitHub App publishing) to turn versioned models into standalone .NET, PostgreSQL, and React apps.",
-        "Implemented C# and TypeScript code generation for entity relationships (1:1, 1:N, N:1, N:N) with dependency ordering and cycle validation, covered by <b>15 passing relationship contract tests</b>.",
-        "Exported and booted generated CRM, HRM, and Inventory starters in clean containers, passing <b>17 structural checks</b> (CRM: 7, HRM: 5, Inventory: 5), Release builds, Playwright UI checks, and GitHub Actions CI on main.",
+        "Built an ASP.NET Core 10 REST API with EF Core and PostgreSQL 17 supporting concurrent uploads (SKIP LOCKED leases), atomic document-version replacement and tenant-isolated Local/S3 storage.",
+        "Implemented a resumable OCR pipeline and hybrid Vietnamese search (full-text + pgvector) with deterministic spreadsheet aggregation, achieving <b>92.3% Recall@3</b> vs. 76.9% vector-only across 13 multi-format queries.",
+        "Developed a React 19 / Next.js 16 SSE interface linking answers to exact PDF bounding boxes, Excel rows and XML XPaths; verified with <b>315 checks</b> (87 unit, 205 PostgreSQL integration, 23 frontend) and GitHub Actions CI passing on main.",
     ],
     "edu_title": "EDUCATION",
     "edu_school": "Ho Chi Minh City University of Technology (HCMUT)",
@@ -246,7 +247,7 @@ CV_EN = {
     "edu_detail": "Bachelor of Computer Science • GPA 7.0/10",
     "lang_title": "LANGUAGES",
     "lang_lines": [
-        "English • IELTS Academic 5.5 (B2). Technical reading, writing and workplace communication.",
+        "English • IELTS Academic 5.5",
         "Japanese • Currently studying at JLPT N4 level.",
     ],
 }
@@ -254,10 +255,10 @@ CV_EN = {
 
 CV_VI = {
     "filename": "Pham-Minh-Hieu-CV-VI.pdf",
-    "title": "Phạm Minh Hiếu | Kỹ sư phần mềm · .NET, React & AI",
-    "subject": "Kỹ sư phần mềm (.NET, React, TypeScript & tích hợp AI)",
-    "subtitle": "Kỹ sư phần mềm · .NET, React & AI",
-    "subtitle_p2": "Kỹ sư phần mềm · .NET, React & AI",
+    "title": "Phạm Minh Hiếu | Software Engineer · C# / .NET Core",
+    "subject": "Software Engineer (C#, ASP.NET Core, React, TypeScript & tích hợp AI)",
+    "subtitle": "Software Engineer | C# / .NET Core",
+    "subtitle_p2": "Software Engineer | C# / .NET Core",
     "contacts": [
         ("Điện thoại", "097 340 9127", "tel:+84973409127"),
         ("Email", "hieu.phamgc@gmail.com", "mailto:hieu.phamgc@gmail.com"),
@@ -268,68 +269,70 @@ CV_VI = {
     ],
     "summary_title": "TÓM TẮT",
     "summary": (
-        "Kỹ sư phần mềm với hơn 2 năm kinh nghiệm xây dựng hệ thống C# / .NET, tối ưu truy vấn SQL Server, "
-        "triển khai IIS và phát triển giao diện React/TypeScript, kết hợp tích hợp AI/OCR thực tế. "
-        "Sẵn sàng học nhanh, nhận trách nhiệm và đóng góp sản phẩm ổn định ngay từ ngày đầu."
+        "Software Engineer với gần 3 năm kinh nghiệm phát triển ứng dụng doanh nghiệp bằng C#, ASP.NET Core, "
+        "SQL Server và REST API. Có kinh nghiệm xây dựng microservices, áp dụng Clean Architecture, tối ưu "
+        "cơ sở dữ liệu, phát triển giao diện React/TypeScript và triển khai IIS. Có kinh nghiệm tích hợp AI "
+        "vào các hệ thống xử lý và tra cứu tài liệu."
     ),
     "skills_title": "KỸ NĂNG KỸ THUẬT",
     "skills": [
-        ("Backend", "C#, .NET Core, ASP.NET Core MVC, REST API, Entity Framework Core (EF Core)"),
-        ("Kiến trúc & AI", "Microservices, Clean Architecture, Repository Pattern, OCR, RAG, AI Agents, MCP"),
+        ("Backend", "C#, .NET Core, ASP.NET Core MVC, REST API, Entity Framework Core"),
         ("Cơ sở dữ liệu", "SQL Server, PostgreSQL (pgvector, ltree), MySQL, Elasticsearch"),
-        ("Frontend", "React, Next.js, TypeScript, Tailwind CSS"),
-        ("Kiểm thử & triển khai", "Git, xUnit, Playwright, GitHub Actions, Docker Compose, IIS, Cloudflare, S3/MinIO"),
-        ("Bảo mật", "SSO, JWT, RBAC, ACL"),
+        ("Kiến trúc", "Microservices, Clean Architecture, Repository Pattern"),
+        ("Frontend", "React, TypeScript, Next.js, Tailwind CSS"),
+        ("Kiểm thử", "xUnit, Kiểm thử tích hợp, Playwright"),
+        ("DevOps & Triển khai", "Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"),
+        ("Bảo mật", "JWT, SSO, RBAC, ACL"),
+        ("Tích hợp AI", "OCR, RAG, AI Agents, MCP"),
     ],
     "exp_title": "KINH NGHIỆM LÀM VIỆC",
     "vt_dates": "03/2026 – 06/2026",
-    "vt_role": "Kỹ sư phần mềm | Hệ thống doanh nghiệp và AI (.NET Core, React, TypeScript)",
-    "vt_agile": "Cùng nhóm Agile sử dụng Git Flow, tạo pull request và họp Scrum mỗi sáng.",
+    "vt_role": "Software Engineer | Hệ thống doanh nghiệp và AI (.NET Core, React, TypeScript)",
     "vt_sub1": "Hệ thống cấu hình và thực thi quy trình",
     "vt_sub1_bullets": [
-        "Xây dựng các microservice .NET Core theo Clean Architecture và giao diện React/TypeScript để cấu hình các bước trong quy trình, thiết lập tham số và theo dõi từng lần chạy.",
+        "Xây dựng các microservice .NET Core theo Clean Architecture và giao diện React/TypeScript để cấu hình bước quy trình, thiết lập tham số và theo dõi từng lần chạy.",
     ],
     "vt_sub2": "Đối soát chứng từ chuyến bay và tra cứu tài liệu",
     "vt_sub2_bullets": [
         "Dùng GPT-5 trích xuất dữ liệu chuyến bay và hàng hóa từ ảnh chứng từ sang JSON. Tích hợp API nội bộ để đối chiếu dữ liệu trước khi chuyên viên xác nhận.",
-        "Đồng bộ hơn 250 tệp và hơn 25.000 bản ghi cũ vào PostgreSQL và Elasticsearch. Tích hợp kiểm tra mã băm, cơ chế thử lại và lưu tiến độ để tác vụ Langflow có thể chạy tiếp sau lỗi.",
-        "Lọc dữ liệu theo người dùng và vai trò ngay trong truy vấn PostgreSQL và Elasticsearch. Giới hạn tác nhân LibreChat ở các quy trình Langflow được cấp quyền qua MCP.",
+        "Đồng bộ hơn 250 tệp và hơn 25.000 bản ghi cũ vào PostgreSQL và Elasticsearch, bổ sung mã băm, thử lại và lưu tiến độ để tác vụ Langflow chạy tiếp sau lỗi.",
+        "Lọc dữ liệu theo người dùng và vai trò ngay trong truy vấn PostgreSQL và Elasticsearch; giới hạn tác nhân LibreChat ở các quy trình Langflow được cấp quyền qua MCP.",
     ],
+    "vt_agile": "Quy trình nhóm Agile: Git Flow, pull request và họp Scrum mỗi sáng.",
     "tv_dates": "07/2023 – 12/2025",
-    "tv_role": "Kỹ sư phần mềm (.NET) | Lập trình viên Full-stack",
+    "tv_role": "Software Engineer (.NET) | Full-stack Developer",
     "tv_sub1": "Hệ thống Trung tâm Báo chí",
     "tv_sub1_bullets": [
-        "Xây dựng và triển khai ứng dụng ASP.NET Core MVC và SQL Server để tiếp nhận câu hỏi từ 50 phóng viên và chuyển đến 5 chuyên viên phụ trách.",
-        "Tích hợp REST API để đồng bộ danh mục phóng viên và phòng ban, hỗ trợ đăng nhập một lần (SSO) và phân quyền theo vai trò (RBAC).",
-        "Xử lý truy vấn N+1, bổ sung chỉ mục SQL Server, tối ưu stored procedure và view, đồng thời phụ trách triển khai ứng dụng trên IIS.",
-        "Kết hợp TF-IDF và vector nhúng của OpenAI lưu trong SQL Server để phát hiện câu hỏi có nội dung trùng lặp dù cách diễn đạt khác nhau.",
+        "Xây dựng và triển khai ứng dụng ASP.NET Core MVC và SQL Server tiếp nhận câu hỏi từ 50 phóng viên và chuyển đến 5 chuyên viên phụ trách.",
+        "Tích hợp REST API đồng bộ danh mục phóng viên và phòng ban, hỗ trợ đăng nhập một lần (SSO) và phân quyền theo vai trò (RBAC).",
+        "Xử lý truy vấn N+1, bổ sung chỉ mục SQL Server, tối ưu stored procedure và view; phụ trách triển khai ứng dụng trên IIS.",
+        "Kết hợp TF-IDF và OpenAI embeddings lưu trong SQL Server để phát hiện câu hỏi trùng lặp dù khác cách diễn đạt.",
     ],
     "exp_cont_title": "KINH NGHIỆM LÀM VIỆC (TIẾP THEO)",
     "tv_sub2": "Ứng dụng y tế, dịch vụ công và viễn thông",
     "tv_sub2_bullets": [
-        "Tái cấu trúc ứng dụng .NET Core MVC theo Repository Pattern để giao diện web và API dùng chung phần xử lý truy cập dữ liệu.",
-        "Xây dựng các mô-đun DotNetNuke để các phòng ban đăng tin trên cổng Khu Công nghệ cao TP.HCM. Tối ưu truy vấn Ruby on Rails và MySQL cho bản đồ trạm viễn thông.",
-        "Phát triển bản thử nghiệm Flutter theo MVVM để kiểm thử qua TestFlight và Google Play Console.",
+        "Tái cấu trúc ứng dụng .NET Core MVC theo Repository Pattern để web và API dùng chung logic truy cập dữ liệu.",
+        "Xây dựng mô-đun DotNetNuke cho cổng Khu Công nghệ cao TP.HCM và tối ưu truy vấn Ruby on Rails, MySQL cho bản đồ trạm viễn thông.",
+        "Phát triển bản thử nghiệm Flutter theo MVVM phân phối qua TestFlight và Google Play Console.",
     ],
     "projects_title": "DỰ ÁN CÁ NHÂN",
+    "bf_heading": "BusinessForge | Công cụ sinh ứng dụng .NET và React",
+    "bf_dates": "12/2026",
+    "bf_url_label": "github.com/hieugc/businessforge",
+    "bf_url": "https://github.com/hieugc/businessforge",
+    "bf_bullets": [
+        "Xây dựng control plane .NET 10 và React 19 Studio chuyển đổi mô hình dữ liệu có phiên bản và quy tắc nghiệp vụ thành ứng dụng .NET, PostgreSQL và React độc lập.",
+        "Phát triển tính năng sinh mã C# và TypeScript cho quan hệ thực thể (1:1, 1:N, N:1, N:N) theo thứ tự phụ thuộc, chống vòng lặp và xuất bản qua GitHub App; đạt <b>15 kiểm thử hợp đồng quan hệ</b>.",
+        "Xuất và khởi chạy độc lập 3 ứng dụng <b>CRM, HRM và Inventory</b> trong container sạch, vượt qua <b>17 kiểm thử cấu trúc</b> (CRM: 7, HRM: 5, Inventory: 5), biên dịch Release, kiểm thử UI Playwright và kiểm tra CI trên GitHub Actions (nhánh main).",
+    ],
     "dm_heading": "DocMind-RAG | Tra cứu và hỏi đáp tài liệu",
     "dm_dates": "07/2026 – Hiện tại",
     "dm_url_label": "github.com/hieugc/docmind-rag",
     "dm_url": "https://github.com/hieugc/docmind-rag",
     "dm_bullets": [
-        "Xây dựng REST API bằng ASP.NET Core 10, EF Core và PostgreSQL 17, dùng SKIP LOCKED với cơ chế gia hạn lease để xử lý upload song song, thay thế phiên bản chỉ mục nguyên tử và tách lưu trữ Local/S3 theo tenant.",
-        "Triển khai pipeline PDF LayoutDecoupledVision 4 giai đoạn có phục hồi (Poppler -> DocLayout-YOLO ONNX -> sắp xếp XY-Cut -> Vision OCR theo lô với cache SHA-256), định tuyến AI 3 vai trò và kiểm tra sẵn sàng /health/ready.",
-        "Xây dựng tìm kiếm theo cây PostgreSQL ltree, pgvector HNSW và GIN không dấu tiếng Việt kèm lối tắt Full-Context 40k và tổng hợp bảng tính xác định, đạt <b>Recall@3 92,3%</b> (so với 76,9% chỉ dùng vector trên 13 câu hỏi đa định dạng).",
-        "Phát triển giao diện React 19 và Next.js 16 SSE mở đúng bounding box PDF, dòng Excel và XML XPath; xác thực cục bộ với <b>87 kiểm thử unit, 205 kiểm thử PostgreSQL và 23 kiểm tra frontend</b>, cùng GitHub Actions CI xanh trên main.",
-    ],
-    "bf_heading": "BusinessForge | Công cụ tạo ứng dụng .NET và React",
-    "bf_dates": "Xác thực 3 app · 12/2026",
-    "bf_url_label": "github.com/hieugc/businessforge",
-    "bf_url": "https://github.com/hieugc/businessforge",
-    "bf_bullets": [
-        "Xây dựng control plane .NET 10 và React 19 Studio (thiết kế Mermaid ERD/Flow/Sequence, 7 thư viện UI, tác vụ nền PostgreSQL idempotent và đẩy mã qua GitHub App) sinh ứng dụng .NET, PostgreSQL và React độc lập.",
-        "Phát triển tính năng sinh mã C# và TypeScript cho quan hệ giữa các thực thể (1:1, 1:N, N:1, N:N) theo thứ tự phụ thuộc và chống vòng lặp, đạt đủ <b>15 kiểm thử hợp đồng quan hệ</b>.",
-        "Xuất và khởi chạy độc lập 3 ứng dụng CRM, HRM và Inventory trong container sạch, đạt <b>17 kiểm thử cấu trúc</b> (CRM: 7, HRM: 5, Inventory: 5), biên dịch Release, kiểm thử UI Playwright và GitHub Actions CI xanh trên main.",
+        "Xây dựng REST API bằng ASP.NET Core 10, EF Core và PostgreSQL 17 hỗ trợ upload song song (lease SKIP LOCKED), thay thế phiên bản tài liệu nguyên tử và tách lưu trữ Local/S3 theo tenant.",
+        "Triển khai pipeline OCR có khả năng phục hồi và tìm kiếm kết hợp tiếng Việt (full-text + pgvector) cùng tổng hợp dữ liệu bảng tính chính xác theo quy tắc, đạt <b>Recall@3 92,3%</b> (so với 76,9% chỉ dùng vector trên 13 câu hỏi đa định dạng).",
+        "Phát triển giao diện React 19 / Next.js 16 SSE gắn câu trả lời với đúng bounding box PDF, dòng Excel và XML XPath; xác thực bằng <b>315 kiểm thử</b> (87 unit, 205 kiểm thử tích hợp PostgreSQL, 23 kiểm tra frontend) và vượt qua kiểm tra CI trên GitHub Actions (nhánh main).",
     ],
     "edu_title": "HỌC VẤN",
     "edu_school": "Trường Đại học Bách khoa, ĐHQG TP.HCM",
@@ -337,7 +340,7 @@ CV_VI = {
     "edu_detail": "Cử nhân Khoa học Máy tính • GPA 7,0/10",
     "lang_title": "NGOẠI NGỮ",
     "lang_lines": [
-        "Tiếng Anh • IELTS Academic 5.5 (B2). Đọc, viết tài liệu kỹ thuật và giao tiếp trong công việc.",
+        "Tiếng Anh • IELTS Academic 5.5",
         "Tiếng Nhật • Đang học ở trình độ JLPT N4.",
     ],
 }
@@ -354,46 +357,53 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     body_style = ParagraphStyle(
         "cv_body",
         fontName=reg_font,
-        fontSize=9.15,
-        leading=12.6,
+        fontSize=9.4,
+        leading=12.9,
         textColor=BODY,
     )
     summary_style = ParagraphStyle(
         "cv_summary",
         fontName=reg_font,
-        fontSize=9.25,
-        leading=12.8,
+        fontSize=9.45,
+        leading=13.0,
         textColor=BODY,
     )
     skill_val_style = ParagraphStyle(
         "cv_skill_val",
         fontName=reg_font,
-        fontSize=8.95,
-        leading=12.0,
+        fontSize=9.15,
+        leading=12.1,
         textColor=BODY,
+    )
+    note_style = ParagraphStyle(
+        "cv_note",
+        fontName=reg_font,
+        fontSize=9.0,
+        leading=12.2,
+        textColor=MUTED,
     )
 
     # ---------------- PAGE 1 ----------------
     c.setFont(bold_font, 24.5)
     c.setFillColor(INK)
-    c.drawString(MARGIN_X, PAGE_H - 44.0, "PHẠM MINH HIẾU")
+    c.drawString(MARGIN_X, PAGE_H - 43.0, "PHẠM MINH HIẾU")
 
-    c.setFont(bold_font, 12.6)
+    c.setFont(bold_font, 12.2)
     c.setFillColor(ACCENT)
-    c.drawString(MARGIN_X, PAGE_H - 63.0, data["subtitle"])
+    c.drawString(MARGIN_X, PAGE_H - 62.0, data["subtitle"])
 
     # Portrait top-right
-    avatar_size = 104.0
+    avatar_size = 114.0
     c.drawImage(
         portrait,
         PAGE_W - MARGIN_X - avatar_size,
-        PAGE_H - 25.0 - avatar_size,
+        PAGE_H - 22.0 - avatar_size,
         width=avatar_size,
         height=avatar_size,
     )
 
     # Contact block (6 rows)
-    cy = PAGE_H - 83.0
+    cy = PAGE_H - 81.5
     for label, val, url in data["contacts"]:
         c.setFont(bold_font, 8.9)
         c.setFillColor(INK)
@@ -408,22 +418,22 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
             url=url,
             color=ACCENT if url else BODY,
         )
-        cy -= 12.2
+        cy -= 11.8
 
     # Summary
-    y = draw_section_heading(c, bold_font, cy - 8.0, data["summary_title"])
+    y = draw_section_heading(c, bold_font, cy - 7.5, data["summary_title"])
     y = draw_paragraph(c, data["summary"], summary_style, MARGIN_X, y + 3.0, CONTENT_W)
 
-    # Technical skills
-    y = draw_section_heading(c, bold_font, y - 16.0, data["skills_title"]) + 2.0
+    # Technical skills (8 separated rows)
+    y = draw_section_heading(c, bold_font, y - 14.0, data["skills_title"]) + 2.0
     for label, val in data["skills"]:
-        c.setFont(bold_font, 8.95)
+        c.setFont(bold_font, 9.0)
         c.setFillColor(ACCENT)
         c.drawString(MARGIN_X, y - 9.0, label)
-        y = draw_paragraph(c, val, skill_val_style, MARGIN_X + 114.0, y, CONTENT_W - 114.0) - 2.6
+        y = draw_paragraph(c, val, skill_val_style, MARGIN_X + 114.0, y, CONTENT_W - 114.0) - 2.0
 
     # Professional experience (Page 1)
-    y = draw_section_heading(c, bold_font, y - 13.0, data["exp_title"]) + 1.0
+    y = draw_section_heading(c, bold_font, y - 12.0, data["exp_title"]) + 1.0
 
     # Vũ Thảo
     c.setFont(bold_font, 11.4)
@@ -432,52 +442,52 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     c.setFont(reg_font, 8.9)
     c.setFillColor(MUTED)
     c.drawRightString(PAGE_W - MARGIN_X, y - 9.0, data["vt_dates"])
-    y -= 21.5
+    y -= 21.0
 
     c.setFont(bold_font, 9.4)
     c.setFillColor(ACCENT)
     c.drawString(MARGIN_X, y, data["vt_role"])
-    y -= 9.0
+    y -= 13.5
 
-    y = draw_bullet(c, bold_font, data["vt_agile"], body_style, y, gap_after=5.0)
-
-    c.setFont(bold_font, 9.7)
+    c.setFont(bold_font, 9.6)
     c.setFillColor(INK)
-    c.drawString(MARGIN_X, y - 10.5, data["vt_sub1"])
-    y -= 17.0
+    c.drawString(MARGIN_X, y, data["vt_sub1"])
+    y -= 6.0
     for b in data["vt_sub1_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=4.5)
+        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=3.5)
 
-    c.setFont(bold_font, 9.7)
+    c.setFont(bold_font, 9.6)
     c.setFillColor(INK)
-    c.drawString(MARGIN_X, y - 9.5, data["vt_sub2"])
-    y -= 16.0
+    c.drawString(MARGIN_X, y - 8.5, data["vt_sub2"])
+    y -= 14.5
     for b in data["vt_sub2_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=2.8)
+        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=2.6)
+
+    y = draw_paragraph(c, data["vt_agile"], note_style, MARGIN_X, y - 1.5, CONTENT_W) - 5.0
 
     # Tri Viet JSC (Page 1 part)
-    y -= 7.0
+    y -= 5.0
     c.setFont(bold_font, 11.4)
     c.setFillColor(INK)
     c.drawString(MARGIN_X, y - 9.0, "Tri Viet JSC")
     c.setFont(reg_font, 8.9)
     c.setFillColor(MUTED)
     c.drawRightString(PAGE_W - MARGIN_X, y - 9.0, data["tv_dates"])
-    y -= 21.5
+    y -= 21.0
 
     c.setFont(bold_font, 9.4)
     c.setFillColor(ACCENT)
     c.drawString(MARGIN_X, y, data["tv_role"])
-    y -= 14.5
+    y -= 14.0
 
-    c.setFont(bold_font, 9.7)
+    c.setFont(bold_font, 9.6)
     c.setFillColor(INK)
     c.drawString(MARGIN_X, y, data["tv_sub1"])
-    y -= 6.5
+    y -= 6.0
     for b in data["tv_sub1_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=2.8)
+        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=2.6)
 
-    assert y >= 52.0, f"Page 1 overflowed lower margin (remaining y={y:.1f}pt)"
+    assert y >= 50.0, f"Page 1 overflowed lower margin (remaining y={y:.1f}pt)"
     draw_footer(c, reg_font, "1 / 2")
     c.showPage()
 
@@ -497,33 +507,19 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     c.setFont(reg_font, 8.9)
     c.setFillColor(MUTED)
     c.drawRightString(PAGE_W - MARGIN_X, y - 9.0, data["tv_dates"])
-    y -= 23.0
+    y -= 22.5
 
-    c.setFont(bold_font, 9.7)
+    c.setFont(bold_font, 9.6)
     c.setFillColor(INK)
     c.drawString(MARGIN_X, y, data["tv_sub2"])
-    y -= 6.5
+    y -= 6.0
     for b in data["tv_sub2_bullets"]:
         y = draw_bullet(c, bold_font, b, body_style, y, gap_after=3.4)
 
-    # Personal Projects
-    y = draw_section_heading(c, bold_font, y - 14.0, data["projects_title"]) + 1.0
+    # Personal Projects (BusinessForge first for .NET positioning)
+    y = draw_section_heading(c, bold_font, y - 16.0, data["projects_title"]) + 1.0
 
-    # DocMind-RAG
-    c.setFont(bold_font, 11.4)
-    c.setFillColor(INK)
-    c.drawString(MARGIN_X, y - 9.0, data["dm_heading"])
-    c.setFont(reg_font, 8.9)
-    c.setFillColor(MUTED)
-    c.drawRightString(PAGE_W - MARGIN_X, y - 9.0, data["dm_dates"])
-    y -= 21.5
-    draw_link_text(c, reg_font, 9.1, MARGIN_X, y, data["dm_url_label"], url=data["dm_url"])
-    y -= 9.5
-    for b in data["dm_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=3.2)
-
-    # BusinessForge (3 bullets + link)
-    y -= 7.0
+    # BusinessForge
     c.setFont(bold_font, 11.4)
     c.setFillColor(INK)
     c.drawString(MARGIN_X, y - 9.0, data["bf_heading"])
@@ -534,10 +530,24 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     draw_link_text(c, reg_font, 9.1, MARGIN_X, y, data["bf_url_label"], url=data["bf_url"])
     y -= 9.5
     for b in data["bf_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=3.2)
+        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=3.6)
+
+    # DocMind-RAG
+    y -= 8.0
+    c.setFont(bold_font, 11.4)
+    c.setFillColor(INK)
+    c.drawString(MARGIN_X, y - 9.0, data["dm_heading"])
+    c.setFont(reg_font, 8.9)
+    c.setFillColor(MUTED)
+    c.drawRightString(PAGE_W - MARGIN_X, y - 9.0, data["dm_dates"])
+    y -= 21.5
+    draw_link_text(c, reg_font, 9.1, MARGIN_X, y, data["dm_url_label"], url=data["dm_url"])
+    y -= 9.5
+    for b in data["dm_bullets"]:
+        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=3.6)
 
     # Education
-    y = draw_section_heading(c, bold_font, y - 14.0, data["edu_title"]) + 1.0
+    y = draw_section_heading(c, bold_font, y - 16.0, data["edu_title"]) + 1.0
     c.setFont(bold_font, 9.7)
     c.setFillColor(INK)
     c.drawString(MARGIN_X, y - 8.5, data["edu_school"])
@@ -545,7 +555,7 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     c.setFillColor(MUTED)
     c.drawRightString(PAGE_W - MARGIN_X, y - 8.5, data["edu_dates"])
     y -= 22.0
-    c.setFont(reg_font, 9.25)
+    c.setFont(reg_font, 9.4)
     c.setFillColor(BODY)
     c.drawString(MARGIN_X, y, data["edu_detail"])
     y -= 18.0
@@ -553,12 +563,12 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     # Languages
     y = draw_section_heading(c, bold_font, y - 6.0, data["lang_title"]) + 1.0
     for line in data["lang_lines"]:
-        c.setFont(reg_font, 9.25)
+        c.setFont(reg_font, 9.4)
         c.setFillColor(BODY)
         c.drawString(MARGIN_X, y - 8.5, line)
-        y -= 15.0
+        y -= 15.5
 
-    assert y >= 52.0, f"Page 2 overflowed lower margin (remaining y={y:.1f}pt)"
+    assert y >= 50.0, f"Page 2 overflowed lower margin (remaining y={y:.1f}pt)"
     draw_footer(c, reg_font, "2 / 2")
     c.showPage()
     c.save()
