@@ -18,7 +18,7 @@ from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph
 
 PAGE_W, PAGE_H = A4  # 595.276 x 841.89 pt
-MARGIN_X = 42.0
+MARGIN_X = 40.0
 CONTENT_W = PAGE_W - 2 * MARGIN_X
 
 INK = HexColor("#132b42")
@@ -42,7 +42,7 @@ def register_fonts() -> tuple[str, str]:
         ),
         (
             Path("/Library/Fonts/NotoSans-Regular.ttf"),
-            Path("/Library/Fonts/NotoSans-Bold.ttf"),
+            Path("/Library/Fonts/NotoSans-Bold.ttf",),
             "NotoSans",
         ),
         (
@@ -110,13 +110,13 @@ def draw_link_text(
 
 
 def draw_section_heading(c: canvas.Canvas, bold_font: str, y: float, title: str) -> float:
-    c.setFont(bold_font, 10.6)
+    c.setFont(bold_font, 10.4)
     c.setFillColor(INK)
     c.drawString(MARGIN_X, y, title)
     c.setStrokeColor(RULE)
     c.setLineWidth(0.7)
-    c.line(MARGIN_X, y - 4.5, PAGE_W - MARGIN_X, y - 4.5)
-    return y - 16.5
+    c.line(MARGIN_X, y - 4.0, PAGE_W - MARGIN_X, y - 4.0)
+    return y - 15.0
 
 
 def draw_paragraph(
@@ -139,21 +139,21 @@ def draw_bullet(
     text: str,
     style: ParagraphStyle,
     y_top: float,
-    gap_after: float = 2.8,
+    gap_after: float = 2.4,
 ) -> float:
     c.setFont(bold_font, style.fontSize)
     c.setFillColor(ACCENT)
     c.drawString(MARGIN_X + 1.5, y_top - style.fontSize + 1.0, "•")
-    bullet_x = MARGIN_X + 13.0
-    next_y = draw_paragraph(c, text, style, bullet_x, y_top, CONTENT_W - 13.0)
+    bullet_x = MARGIN_X + 12.5
+    next_y = draw_paragraph(c, text, style, bullet_x, y_top, CONTENT_W - 12.5)
     return next_y - gap_after
 
 
 def draw_footer(c: canvas.Canvas, reg_font: str, page_label: str) -> None:
-    y_line = 36.0
+    y_line = 34.0
     c.setStrokeColor(RULE)
     c.setLineWidth(0.5)
-    c.line(MARGIN_X, y_line + 12, PAGE_W - MARGIN_X, y_line + 12)
+    c.line(MARGIN_X, y_line + 11, PAGE_W - MARGIN_X, y_line + 11)
     c.setFont(reg_font, 8.6)
     c.setFillColor(MUTED)
     c.drawString(MARGIN_X, y_line - 2, "Phạm Minh Hiếu")
@@ -162,14 +162,16 @@ def draw_footer(c: canvas.Canvas, reg_font: str, page_label: str) -> None:
 
 CV_EN = {
     "filename": "Pham-Minh-Hieu-CV-EN.pdf",
-    "title": "Phạm Minh Hiếu | Software Engineer · C# / .NET Core",
+    "title": "Phạm Minh Hiếu | Software Engineer · .NET, React & AI",
     "subject": "Software Engineer (C#, ASP.NET Core, React, TypeScript & AI Integration)",
-    "subtitle": "Software Engineer | C# / .NET Core",
-    "subtitle_p2": "Software Engineer | C# / .NET Core",
-    "contacts": [
+    "subtitle": "Software Engineer | .NET, React & AI",
+    "subtitle_p2": "Software Engineer | .NET, React & AI",
+    "contacts_left": [
         ("Phone", "097 340 9127", "tel:+84973409127"),
         ("Email", "hieu.phamgc@gmail.com", "mailto:hieu.phamgc@gmail.com"),
         ("Location", "Ho Chi Minh City, Vietnam", None),
+    ],
+    "contacts_right": [
         ("GitHub", "github.com/hieugc", "https://github.com/hieugc"),
         ("LinkedIn", "linkedin.com/in/hieugc", "https://www.linkedin.com/in/hieugc"),
         ("Portfolio", "portfolio.hieu-phamgc.workers.dev", "https://portfolio.hieu-phamgc.workers.dev/"),
@@ -178,17 +180,15 @@ CV_EN = {
     "summary": (
         "Software Engineer with nearly 3 years of experience developing enterprise applications using C#, "
         "ASP.NET Core, SQL Server and REST APIs. Experienced in microservices, Clean Architecture, database "
-        "optimization, React/TypeScript and IIS deployment. Hands-on experience integrating AI-powered document "
-        "processing and search into business applications."
+        "optimization, React/TypeScript and IIS deployment. Actively building open-source .NET 10 and "
+        "AI-powered document search systems."
     ),
     "skills_title": "TECHNICAL SKILLS",
     "skills": [
         ("Backend", "C#, .NET Core, ASP.NET Core MVC, REST APIs, Entity Framework Core"),
         ("Databases", "SQL Server, PostgreSQL (pgvector, ltree), MySQL, Elasticsearch"),
-        ("Architecture", "Microservices, Clean Architecture, Repository Pattern"),
-        ("Frontend", "React, TypeScript, Next.js, Tailwind CSS"),
-        ("Testing", "xUnit, Integration Testing, Playwright"),
-        ("DevOps & Delivery", "Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"),
+        ("Architecture & DevOps", "Microservices, Clean Architecture, Repository Pattern, Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"),
+        ("Frontend & Testing", "React, TypeScript, Next.js, Tailwind CSS, xUnit, Integration Testing, Playwright"),
         ("Security", "JWT, SSO, RBAC, ACL"),
         ("AI Integration", "OCR, RAG, AI Agents, MCP"),
     ],
@@ -215,7 +215,6 @@ CV_EN = {
         "Eliminated N+1 queries, added SQL Server indexes and tuned stored procedures and views. Managed deployments on IIS.",
         "Combined TF-IDF with OpenAI embeddings in SQL Server to flag duplicate questions phrased differently.",
     ],
-    "exp_cont_title": "PROFESSIONAL EXPERIENCE (CONTINUED)",
     "tv_sub2": "Healthcare, public services and telecom applications",
     "tv_sub2_bullets": [
         "Refactored a .NET Core MVC application with the Repository Pattern so web and API layers share data access logic.",
@@ -247,22 +246,24 @@ CV_EN = {
     "edu_detail": "Bachelor of Computer Science • GPA 7.0/10",
     "lang_title": "LANGUAGES",
     "lang_lines": [
-        "English • IELTS Academic 5.5",
-        "Japanese • Currently studying at JLPT N4 level.",
+        "English • IELTS Academic 5.5 · Dec 2026",
+        "Japanese • Currently studying at JLPT N4 level",
     ],
 }
 
 
 CV_VI = {
     "filename": "Pham-Minh-Hieu-CV-VI.pdf",
-    "title": "Phạm Minh Hiếu | Software Engineer · C# / .NET Core",
+    "title": "Phạm Minh Hiếu | Software Engineer · .NET, React & AI",
     "subject": "Software Engineer (C#, ASP.NET Core, React, TypeScript & tích hợp AI)",
-    "subtitle": "Software Engineer | C# / .NET Core",
-    "subtitle_p2": "Software Engineer | C# / .NET Core",
-    "contacts": [
+    "subtitle": "Software Engineer | .NET, React & AI",
+    "subtitle_p2": "Software Engineer | .NET, React & AI",
+    "contacts_left": [
         ("Điện thoại", "097 340 9127", "tel:+84973409127"),
         ("Email", "hieu.phamgc@gmail.com", "mailto:hieu.phamgc@gmail.com"),
         ("Địa điểm", "TP. Hồ Chí Minh, Việt Nam", None),
+    ],
+    "contacts_right": [
         ("GitHub", "github.com/hieugc", "https://github.com/hieugc"),
         ("LinkedIn", "linkedin.com/in/hieugc", "https://www.linkedin.com/in/hieugc"),
         ("Portfolio", "portfolio.hieu-phamgc.workers.dev", "https://portfolio.hieu-phamgc.workers.dev/"),
@@ -270,18 +271,16 @@ CV_VI = {
     "summary_title": "TÓM TẮT",
     "summary": (
         "Software Engineer với gần 3 năm kinh nghiệm phát triển ứng dụng doanh nghiệp bằng C#, ASP.NET Core, "
-        "SQL Server và REST API. Có kinh nghiệm xây dựng microservices, áp dụng Clean Architecture, tối ưu "
-        "cơ sở dữ liệu, phát triển giao diện React/TypeScript và triển khai IIS. Có kinh nghiệm tích hợp AI "
-        "vào các hệ thống xử lý và tra cứu tài liệu."
+        "SQL Server và REST API. Có kinh nghiệm xây dựng microservices, Clean Architecture, tối ưu "
+        "cơ sở dữ liệu, React/TypeScript và triển khai IIS. Hiện đang phát triển các dự án mã nguồn mở "
+        "về .NET 10 và tìm kiếm tài liệu ứng dụng AI."
     ),
     "skills_title": "KỸ NĂNG KỸ THUẬT",
     "skills": [
         ("Backend", "C#, .NET Core, ASP.NET Core MVC, REST API, Entity Framework Core"),
         ("Cơ sở dữ liệu", "SQL Server, PostgreSQL (pgvector, ltree), MySQL, Elasticsearch"),
-        ("Kiến trúc", "Microservices, Clean Architecture, Repository Pattern"),
-        ("Frontend", "React, TypeScript, Next.js, Tailwind CSS"),
-        ("Kiểm thử", "xUnit, Kiểm thử tích hợp, Playwright"),
-        ("DevOps & Triển khai", "Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"),
+        ("Kiến trúc & DevOps", "Microservices, Clean Architecture, Repository Pattern, Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"),
+        ("Frontend & Kiểm thử", "React, TypeScript, Next.js, Tailwind CSS, xUnit, Kiểm thử tích hợp, Playwright"),
         ("Bảo mật", "JWT, SSO, RBAC, ACL"),
         ("Tích hợp AI", "OCR, RAG, AI Agents, MCP"),
     ],
@@ -308,7 +307,6 @@ CV_VI = {
         "Xử lý truy vấn N+1, bổ sung chỉ mục SQL Server, tối ưu stored procedure và view; phụ trách triển khai ứng dụng trên IIS.",
         "Kết hợp TF-IDF và OpenAI embeddings lưu trong SQL Server để phát hiện câu hỏi trùng lặp dù khác cách diễn đạt.",
     ],
-    "exp_cont_title": "KINH NGHIỆM LÀM VIỆC (TIẾP THEO)",
     "tv_sub2": "Ứng dụng y tế, dịch vụ công và viễn thông",
     "tv_sub2_bullets": [
         "Tái cấu trúc ứng dụng .NET Core MVC theo Repository Pattern để web và API dùng chung logic truy cập dữ liệu.",
@@ -322,7 +320,7 @@ CV_VI = {
     "bf_url": "https://github.com/hieugc/businessforge",
     "bf_bullets": [
         "Xây dựng control plane .NET 10 và React 19 Studio chuyển đổi mô hình dữ liệu có phiên bản và quy tắc nghiệp vụ thành ứng dụng .NET, PostgreSQL và React độc lập.",
-        "Phát triển tính năng sinh mã C# và TypeScript cho quan hệ thực thể (1:1, 1:N, N:1, N:N) theo thứ tự phụ thuộc, chống vòng lặp và xuất bản qua GitHub App; đạt <b>15 kiểm thử hợp đồng quan hệ</b>.",
+        "Phát triển tính năng sinh mã C# và TypeScript cho quan hệ thực thể (1:1, 1:N, N:1, N:N) theo thứ tự phụ thuộc, chống vòng lặp và xuất bản qua GitHub App; được bảo vệ bởi <b>15 contract test cho quan hệ thực thể</b>.",
         "Xuất và khởi chạy độc lập 3 ứng dụng <b>CRM, HRM và Inventory</b> trong container sạch, vượt qua <b>17 kiểm thử cấu trúc</b> (CRM: 7, HRM: 5, Inventory: 5), biên dịch Release, kiểm thử UI Playwright và kiểm tra CI trên GitHub Actions (nhánh main).",
     ],
     "dm_heading": "DocMind-RAG | Tra cứu và hỏi đáp tài liệu",
@@ -330,7 +328,7 @@ CV_VI = {
     "dm_url_label": "github.com/hieugc/docmind-rag",
     "dm_url": "https://github.com/hieugc/docmind-rag",
     "dm_bullets": [
-        "Xây dựng REST API bằng ASP.NET Core 10, EF Core và PostgreSQL 17 hỗ trợ upload song song (lease SKIP LOCKED), thay thế phiên bản tài liệu nguyên tử và tách lưu trữ Local/S3 theo tenant.",
+        "Xây dựng REST API bằng ASP.NET Core 10, EF Core và PostgreSQL 17 hỗ trợ upload song song (lease SKIP LOCKED), thay thế phiên bản tài liệu đảm bảo tính toàn vẹn (atomic) và tách lưu trữ Local/S3 theo tenant.",
         "Triển khai pipeline OCR có khả năng phục hồi và tìm kiếm kết hợp tiếng Việt (full-text + pgvector) cùng tổng hợp dữ liệu bảng tính chính xác theo quy tắc, đạt <b>Recall@3 92,3%</b> (so với 76,9% chỉ dùng vector trên 13 câu hỏi đa định dạng).",
         "Phát triển giao diện React 19 / Next.js 16 SSE gắn câu trả lời với đúng bounding box PDF, dòng Excel và XML XPath; xác thực bằng <b>315 kiểm thử</b> (87 unit, 205 kiểm thử tích hợp PostgreSQL, 23 kiểm tra frontend) và vượt qua kiểm tra CI trên GitHub Actions (nhánh main).",
     ],
@@ -340,8 +338,8 @@ CV_VI = {
     "edu_detail": "Cử nhân Khoa học Máy tính • GPA 7,0/10",
     "lang_title": "NGOẠI NGỮ",
     "lang_lines": [
-        "Tiếng Anh • IELTS Academic 5.5",
-        "Tiếng Nhật • Đang học ở trình độ JLPT N4.",
+        "Tiếng Anh • IELTS Academic 5.5 · 12/2026",
+        "Tiếng Nhật • Đang học ở trình độ JLPT N4",
     ],
 }
 
@@ -357,141 +355,160 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     body_style = ParagraphStyle(
         "cv_body",
         fontName=reg_font,
-        fontSize=9.4,
-        leading=12.9,
+        fontSize=9.15,
+        leading=12.2,
         textColor=BODY,
     )
     summary_style = ParagraphStyle(
         "cv_summary",
         fontName=reg_font,
-        fontSize=9.45,
-        leading=13.0,
+        fontSize=9.25,
+        leading=12.5,
         textColor=BODY,
     )
     skill_val_style = ParagraphStyle(
         "cv_skill_val",
         fontName=reg_font,
-        fontSize=9.15,
-        leading=12.1,
+        fontSize=8.95,
+        leading=11.8,
         textColor=BODY,
     )
     note_style = ParagraphStyle(
         "cv_note",
         fontName=reg_font,
-        fontSize=9.0,
-        leading=12.2,
+        fontSize=8.85,
+        leading=11.8,
         textColor=MUTED,
     )
+    body_p2_style = ParagraphStyle(
+        "cv_body_p2",
+        fontName=reg_font,
+        fontSize=9.6,
+        leading=13.5,
+        textColor=BODY,
+    )
 
-    # ---------------- PAGE 1 ----------------
-    c.setFont(bold_font, 24.5)
+    # ---------------- PAGE 1 (Header + Summary + Skills + ALL Experience) ----------------
+    c.setFont(bold_font, 24.0)
     c.setFillColor(INK)
-    c.drawString(MARGIN_X, PAGE_H - 43.0, "PHẠM MINH HIẾU")
+    c.drawString(MARGIN_X, PAGE_H - 41.0, "PHẠM MINH HIẾU")
 
-    c.setFont(bold_font, 12.2)
+    c.setFont(bold_font, 11.8)
     c.setFillColor(ACCENT)
-    c.drawString(MARGIN_X, PAGE_H - 62.0, data["subtitle"])
+    c.drawString(MARGIN_X, PAGE_H - 59.0, data["subtitle"])
 
     # Portrait top-right
-    avatar_size = 114.0
+    avatar_size = 96.0
     c.drawImage(
         portrait,
         PAGE_W - MARGIN_X - avatar_size,
-        PAGE_H - 22.0 - avatar_size,
+        PAGE_H - 18.0 - avatar_size,
         width=avatar_size,
         height=avatar_size,
     )
 
-    # Contact block (6 rows)
-    cy = PAGE_H - 81.5
-    for label, val, url in data["contacts"]:
-        c.setFont(bold_font, 8.9)
+    # 2-column compact contact block (saves vertical space so all Experience stays on Page 1)
+    cy = PAGE_H - 78.0
+    col2_x = MARGIN_X + 198.0
+    for idx in range(3):
+        l_label, l_val, l_url = data["contacts_left"][idx]
+        c.setFont(bold_font, 8.6)
         c.setFillColor(INK)
-        c.drawString(MARGIN_X, cy, label)
+        c.drawString(MARGIN_X, cy, l_label)
         draw_link_text(
-            c,
-            reg_font,
-            8.9,
-            MARGIN_X + 70.0,
-            cy,
-            val,
-            url=url,
-            color=ACCENT if url else BODY,
+            c, reg_font, 8.6, MARGIN_X + 52.0, cy, l_val,
+            url=l_url, color=ACCENT if l_url else BODY,
         )
-        cy -= 11.8
+
+        r_label, r_val, r_url = data["contacts_right"][idx]
+        c.setFont(bold_font, 8.6)
+        c.setFillColor(INK)
+        c.drawString(col2_x, cy, r_label)
+        draw_link_text(
+            c, reg_font, 8.6, col2_x + 48.0, cy, r_val,
+            url=r_url, color=ACCENT if r_url else BODY,
+        )
+        cy -= 12.2
 
     # Summary
-    y = draw_section_heading(c, bold_font, cy - 7.5, data["summary_title"])
+    y = draw_section_heading(c, bold_font, cy - 10.0, data["summary_title"])
     y = draw_paragraph(c, data["summary"], summary_style, MARGIN_X, y + 3.0, CONTENT_W)
 
-    # Technical skills (8 separated rows)
-    y = draw_section_heading(c, bold_font, y - 14.0, data["skills_title"]) + 2.0
+    # Technical skills (6 compact rows, AI separated at bottom)
+    y = draw_section_heading(c, bold_font, y - 13.0, data["skills_title"]) + 2.0
     for label, val in data["skills"]:
-        c.setFont(bold_font, 9.0)
+        c.setFont(bold_font, 8.95)
         c.setFillColor(ACCENT)
-        c.drawString(MARGIN_X, y - 9.0, label)
-        y = draw_paragraph(c, val, skill_val_style, MARGIN_X + 114.0, y, CONTENT_W - 114.0) - 2.0
+        c.drawString(MARGIN_X, y - 8.5, label)
+        y = draw_paragraph(c, val, skill_val_style, MARGIN_X + 114.0, y, CONTENT_W - 114.0) - 2.2
 
-    # Professional experience (Page 1)
+    # Professional experience (ENTIRE Vũ Thảo + ENTIRE Tri Viet JSC on Page 1)
     y = draw_section_heading(c, bold_font, y - 12.0, data["exp_title"]) + 1.0
 
     # Vũ Thảo
-    c.setFont(bold_font, 11.4)
+    c.setFont(bold_font, 11.2)
     c.setFillColor(INK)
     c.drawString(MARGIN_X, y - 9.0, "Vũ Thảo")
     c.setFont(reg_font, 8.9)
     c.setFillColor(MUTED)
     c.drawRightString(PAGE_W - MARGIN_X, y - 9.0, data["vt_dates"])
-    y -= 21.0
+    y -= 20.5
 
-    c.setFont(bold_font, 9.4)
+    c.setFont(bold_font, 9.25)
     c.setFillColor(ACCENT)
     c.drawString(MARGIN_X, y, data["vt_role"])
-    y -= 13.5
+    y -= 13.0
 
-    c.setFont(bold_font, 9.6)
+    c.setFont(bold_font, 9.45)
     c.setFillColor(INK)
     c.drawString(MARGIN_X, y, data["vt_sub1"])
-    y -= 6.0
+    y -= 5.5
     for b in data["vt_sub1_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=3.5)
+        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=3.0)
 
-    c.setFont(bold_font, 9.6)
+    c.setFont(bold_font, 9.45)
     c.setFillColor(INK)
-    c.drawString(MARGIN_X, y - 8.5, data["vt_sub2"])
-    y -= 14.5
+    c.drawString(MARGIN_X, y - 7.5, data["vt_sub2"])
+    y -= 13.5
     for b in data["vt_sub2_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=2.6)
+        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=2.4)
 
-    y = draw_paragraph(c, data["vt_agile"], note_style, MARGIN_X, y - 1.5, CONTENT_W) - 5.0
+    y = draw_paragraph(c, data["vt_agile"], note_style, MARGIN_X, y - 1.0, CONTENT_W) - 4.0
 
-    # Tri Viet JSC (Page 1 part)
-    y -= 5.0
-    c.setFont(bold_font, 11.4)
+    # Tri Viet JSC (complete on Page 1 — zero split across pages!)
+    y -= 6.0
+    c.setFont(bold_font, 11.2)
     c.setFillColor(INK)
     c.drawString(MARGIN_X, y - 9.0, "Tri Viet JSC")
     c.setFont(reg_font, 8.9)
     c.setFillColor(MUTED)
     c.drawRightString(PAGE_W - MARGIN_X, y - 9.0, data["tv_dates"])
-    y -= 21.0
+    y -= 20.5
 
-    c.setFont(bold_font, 9.4)
+    c.setFont(bold_font, 9.25)
     c.setFillColor(ACCENT)
     c.drawString(MARGIN_X, y, data["tv_role"])
-    y -= 14.0
+    y -= 13.0
 
-    c.setFont(bold_font, 9.6)
+    c.setFont(bold_font, 9.45)
     c.setFillColor(INK)
     c.drawString(MARGIN_X, y, data["tv_sub1"])
-    y -= 6.0
+    y -= 5.5
     for b in data["tv_sub1_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=2.6)
+        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=2.4)
 
-    assert y >= 50.0, f"Page 1 overflowed lower margin (remaining y={y:.1f}pt)"
+    c.setFont(bold_font, 9.45)
+    c.setFillColor(INK)
+    c.drawString(MARGIN_X, y - 7.5, data["tv_sub2"])
+    y -= 13.5
+    for b in data["tv_sub2_bullets"]:
+        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=2.4)
+
+    assert y >= 48.0, f"Page 1 overflowed lower margin (remaining y={y:.1f}pt)"
     draw_footer(c, reg_font, "1 / 2")
     c.showPage()
 
-    # ---------------- PAGE 2 ----------------
+    # ---------------- PAGE 2 (Personal Projects + Education + Languages) ----------------
     c.setFont(bold_font, 16.5)
     c.setFillColor(INK)
     c.drawString(MARGIN_X, PAGE_H - 46.0, "PHẠM MINH HIẾU")
@@ -499,76 +516,58 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     c.setFillColor(MUTED)
     c.drawRightString(PAGE_W - MARGIN_X, PAGE_H - 44.0, data["subtitle_p2"])
 
-    y = draw_section_heading(c, bold_font, PAGE_H - 76.0, data["exp_cont_title"]) + 1.0
-
-    c.setFont(bold_font, 11.4)
-    c.setFillColor(INK)
-    c.drawString(MARGIN_X, y - 9.0, "Tri Viet JSC")
-    c.setFont(reg_font, 8.9)
-    c.setFillColor(MUTED)
-    c.drawRightString(PAGE_W - MARGIN_X, y - 9.0, data["tv_dates"])
-    y -= 22.5
-
-    c.setFont(bold_font, 9.6)
-    c.setFillColor(INK)
-    c.drawString(MARGIN_X, y, data["tv_sub2"])
-    y -= 6.0
-    for b in data["tv_sub2_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=3.4)
-
-    # Personal Projects (BusinessForge first for .NET positioning)
-    y = draw_section_heading(c, bold_font, y - 16.0, data["projects_title"]) + 1.0
+    y = draw_section_heading(c, bold_font, PAGE_H - 80.0, data["projects_title"]) + 2.0
 
     # BusinessForge
-    c.setFont(bold_font, 11.4)
+    c.setFont(bold_font, 11.6)
     c.setFillColor(INK)
-    c.drawString(MARGIN_X, y - 9.0, data["bf_heading"])
-    c.setFont(reg_font, 8.9)
+    c.drawString(MARGIN_X, y - 10.0, data["bf_heading"])
+    c.setFont(reg_font, 9.0)
     c.setFillColor(MUTED)
-    c.drawRightString(PAGE_W - MARGIN_X, y - 9.0, data["bf_dates"])
-    y -= 21.5
-    draw_link_text(c, reg_font, 9.1, MARGIN_X, y, data["bf_url_label"], url=data["bf_url"])
-    y -= 9.5
+    c.drawRightString(PAGE_W - MARGIN_X, y - 10.0, data["bf_dates"])
+    y -= 23.0
+    draw_link_text(c, reg_font, 9.3, MARGIN_X, y, data["bf_url_label"], url=data["bf_url"])
+    y -= 12.0
     for b in data["bf_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=3.6)
+        y = draw_bullet(c, bold_font, b, body_p2_style, y, gap_after=5.5)
 
     # DocMind-RAG
-    y -= 8.0
-    c.setFont(bold_font, 11.4)
+    y -= 14.0
+    c.setFont(bold_font, 11.6)
     c.setFillColor(INK)
-    c.drawString(MARGIN_X, y - 9.0, data["dm_heading"])
-    c.setFont(reg_font, 8.9)
+    c.drawString(MARGIN_X, y - 10.0, data["dm_heading"])
+    c.setFont(reg_font, 9.0)
     c.setFillColor(MUTED)
-    c.drawRightString(PAGE_W - MARGIN_X, y - 9.0, data["dm_dates"])
-    y -= 21.5
-    draw_link_text(c, reg_font, 9.1, MARGIN_X, y, data["dm_url_label"], url=data["dm_url"])
-    y -= 9.5
+    c.drawRightString(PAGE_W - MARGIN_X, y - 10.0, data["dm_dates"])
+    y -= 23.0
+    draw_link_text(c, reg_font, 9.3, MARGIN_X, y, data["dm_url_label"], url=data["dm_url"])
+    y -= 12.0
     for b in data["dm_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_style, y, gap_after=3.6)
+        y = draw_bullet(c, bold_font, b, body_p2_style, y, gap_after=5.5)
 
     # Education
-    y = draw_section_heading(c, bold_font, y - 16.0, data["edu_title"]) + 1.0
-    c.setFont(bold_font, 9.7)
+    y = draw_section_heading(c, bold_font, y - 24.0, data["edu_title"]) + 2.0
+    c.setFont(bold_font, 10.2)
     c.setFillColor(INK)
-    c.drawString(MARGIN_X, y - 8.5, data["edu_school"])
-    c.setFont(reg_font, 8.9)
+    c.drawString(MARGIN_X, y - 9.0, data["edu_school"])
+    c.setFont(reg_font, 9.0)
     c.setFillColor(MUTED)
-    c.drawRightString(PAGE_W - MARGIN_X, y - 8.5, data["edu_dates"])
-    y -= 22.0
-    c.setFont(reg_font, 9.4)
+    c.drawRightString(PAGE_W - MARGIN_X, y - 9.0, data["edu_dates"])
+    y -= 24.0
+    c.setFont(reg_font, 9.6)
     c.setFillColor(BODY)
     c.drawString(MARGIN_X, y, data["edu_detail"])
-    y -= 18.0
+    y -= 22.0
 
     # Languages
-    y = draw_section_heading(c, bold_font, y - 6.0, data["lang_title"]) + 1.0
+    y = draw_section_heading(c, bold_font, y - 8.0, data["lang_title"]) + 2.0
     for line in data["lang_lines"]:
-        c.setFont(reg_font, 9.4)
+        c.setFont(reg_font, 9.6)
         c.setFillColor(BODY)
-        c.drawString(MARGIN_X, y - 8.5, line)
-        y -= 15.5
+        c.drawString(MARGIN_X, y - 9.0, line)
+        y -= 17.5
 
-    assert y >= 50.0, f"Page 2 overflowed lower margin (remaining y={y:.1f}pt)"
+    assert y >= 48.0, f"Page 2 overflowed lower margin (remaining y={y:.1f}pt)"
     draw_footer(c, reg_font, "2 / 2")
     c.showPage()
     c.save()

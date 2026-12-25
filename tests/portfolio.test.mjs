@@ -88,9 +88,10 @@ test('UI regressions remain fixed in styles.css and synced copy matches GitHub/C
   assert.match(html, /Software Engineer \(\.NET\) · Full-stack Developer/);
   assert.match(html, /https:\/\/github\.com\/hieugc\/businessforge/);
   assert.match(html, /https:\/\/github\.com\/hieugc\/docmind-rag/);
-  assert.match(html, /Eager to step into new challenges, learn fast, and deliver reliable production software with your team from day one\./);
+  assert.match(html, /Focused on clean architecture, database\/API performance, React\/TypeScript interfaces/);
   assert.ok(!/At Vũ Thảo, I built a React interface for configuring workflows/.test(html), 'Hero intro must not repeat Vũ Thảo workflow bullet');
-  assert.match(appJs, /Sẵn sàng học nhanh, nhận trách nhiệm và đóng góp sản phẩm ổn định ngay cùng đội ngũ\./);
+  assert.match(appJs, /Tập trung vào Clean Architecture, tối ưu hiệu năng SQL\/API/);
+  assert.match(html, /id="docmind-rag"/);
   assert.ok(!/CAD Agent Platform/i.test(html), 'Removed CAD Agent Platform block must not appear in public/index.html');
   assert.match(html, /87 unit tests, 205 PostgreSQL integration tests, and 23 frontend contract checks/);
   assert.match(workerJs, /env\.ASSETS\.fetch/);

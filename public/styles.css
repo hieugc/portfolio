@@ -841,48 +841,25 @@ summary:hover h3 {
 }
 
 @media screen and (min-width: 731px) {
-  .bf:has(details[open]) {
+  .duo:has(details[open]) .feature {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1.5fr 1fr;
     gap: 0 28px;
   }
 
-  .bf:has(details[open]) > p {
+  .duo:has(details[open]) .feature > p {
     min-height: 0;
   }
 
-  .bf:has(details[open]) .result {
+  .duo:has(details[open]) .feature .result {
     grid-column: 2;
     grid-row: 1 / 4;
     align-self: center;
     margin: 0;
   }
 
-  .bf:has(details[open]) details {
-    grid-column: 1 / -1;
-    margin-top: 20px;
-  }
-
-  .bf:has(details[open]) + .dm {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 0 28px;
-  }
-
-  .bf:has(details[open]) + .dm > p {
-    min-height: 0;
-  }
-
-  .bf:has(details[open]) + .dm .result {
-    grid-column: 2;
-    grid-row: 1 / 4;
-    align-self: center;
-    margin: 0;
-  }
-
-  .bf:has(details[open]) + .dm details {
+  .duo:has(details[open]) .feature details {
     grid-column: 1 / -1;
     margin-top: 20px;
   }

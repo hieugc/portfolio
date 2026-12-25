@@ -10,7 +10,7 @@ const vi = {
   bfChecksBody: "Bộ kiểm thử dừng Studio và ControlApi, xác minh từng tệp ZIP rồi khởi chạy ứng dụng đã xuất trong container sạch. Playwright kiểm tra giao diện tải thành công, các lượt benchmark Gemini lưu 15/15 đánh giá thực vào PostgreSQL và kiểm thử CSDL xác minh các ràng buộc sau:",
   bfContract: "Cả 15 kiểm thử riêng về quy tắc sinh mã đều đạt, bao gồm các quan hệ một-một, một-nhiều, nhiều-một và nhiều-nhiều trong mã C# và TypeScript.",
   bfDate: "12/2026",
-  bfDesc: "Tôi xây dựng control plane .NET và React Studio chuyển mô hình dữ liệu, luồng xử lý và quy tắc nghiệp vụ có quản lý phiên bản thành ứng dụng .NET, PostgreSQL và React chạy độc lập.",
+  bfDesc: "Xây dựng control plane .NET và React Studio chuyển mô hình dữ liệu, luồng xử lý và quy tắc nghiệp vụ có quản lý phiên bản thành ứng dụng .NET, PostgreSQL và React chạy độc lập.",
   bfDetails: "Kiến trúc và kết quả kiểm thử",
   bfExample: "Trong CRM, một khách hàng tiềm năng có thể có nhiều người liên hệ. Khi xóa khách hàng tiềm năng, hệ thống phải giữ lại các liên hệ. Tôi khai báo quy tắc này một lần trong mô hình. Cơ sở dữ liệu được tạo ra sẽ tự gỡ liên kết và giữ nguyên các bản ghi liên hệ.",
   bfHRM: "Chặn xóa nhân viên đã có đơn nghỉ phép.",
@@ -61,7 +61,7 @@ const vi = {
   exp3: "Tích hợp REST API đồng bộ danh mục phóng viên và phòng ban để hỗ trợ đăng nhập một lần và phân quyền theo vai trò.",
   exp4: "Xây dựng mô-đun đăng tin cho Khu Công nghệ cao TP.HCM và tối ưu truy vấn MySQL cho bản đồ trạm viễn thông.",
   experienceDate: "07/2023 – 12/2025",
-  experienceIntro: "Tôi xây dựng và triển khai hệ thống Trung tâm Báo chí để chuyển câu hỏi từ 50 phóng viên đến 5 chuyên viên phụ trách.",
+  experienceIntro: "Xây dựng và triển khai hệ thống Trung tâm Báo chí để chuyển câu hỏi từ 50 phóng viên đến 5 chuyên viên phụ trách.",
   experienceRole: "Kỹ sư phần mềm (.NET) · Lập trình viên Full-stack",
   experienceTitle: "Kinh nghiệm làm việc",
   experimentLabel: "Công nghệ · dự án cá nhân",
@@ -83,7 +83,7 @@ const vi = {
   houseDesc: "Ứng dụng web .NET hỗ trợ trao đổi nhà, quản lý dữ liệu người dùng và giao dịch, tích hợp trò chuyện thời gian thực và thông tin vị trí bất động sản.",
   houseTitle: "Hệ thống hỗ trợ trao đổi nhà",
   ieltsLabel: "Tiếng Anh:",
-  ieltsScore: "IELTS Academic 5.5 (CEFR B2) · 12/2026",
+  ieltsScore: "IELTS Academic 5.5 · 12/2026",
   jp: "Tiếng Nhật · Đang học ở trình độ JLPT N4.",
   knowledgeMigration1: "Migration dữ liệu có cấu trúc từ hệ thống cũ; xử lý tài liệu người dùng tải lên bằng OCR để phục vụ truy xuất ở hệ thống mới.",
   knowledgeMigration2: "Tạo kết nối tới SQL, PostgreSQL và Elasticsearch với cơ chế phân quyền truy cập dữ liệu.",
@@ -117,7 +117,7 @@ const vi = {
   pressContext: "Trung tâm Báo chí · Lập trình viên Fullstack · Tri Viet JSC",
   pressDesc: "Hệ thống web quản lý hỏi đáp báo chí, với chức năng phân quyền người dùng nghiệp vụ và tích hợp dữ liệu với các hệ thống bên ngoài.",
   pressTitle: "Hệ thống quản lý hỏi đáp báo chí",
-  print: "In / Lưu PDF",
+  print: "Tải CV (PDF)",
   projectsTitle: "Dự án tại công ty và trường đại học",
   secondaryLabel: "Kinh nghiệm bổ sung",
   shtp1: "Phát triển và cải tiến module trên nền tảng ASP.NET Framework / DotNetNuke.",
@@ -128,7 +128,7 @@ const vi = {
   shtpTitle: "Khu Công nghệ cao TP.HCM — Quản lý nội dung",
   skillsTitle: "Kỹ năng chuyên môn",
   skip: "Bỏ qua đến nội dung",
-  summary: "Kỹ sư phần mềm với gần 3 năm kinh nghiệm xây dựng hệ thống .NET, tối ưu truy vấn SQL/API và phát triển giao diện React/TypeScript cho doanh nghiệp và cơ quan nhà nước, kết hợp tích hợp AI/OCR thực tế. Sẵn sàng học nhanh, nhận trách nhiệm và đóng góp sản phẩm ổn định ngay cùng đội ngũ.",
+  summary: "Software Engineer với gần 3 năm kinh nghiệm phát triển ứng dụng doanh nghiệp bằng C#, ASP.NET Core, SQL Server và REST API. Tập trung vào Clean Architecture, tối ưu hiệu năng SQL/API, giao diện React/TypeScript và đang phát triển các dự án mã nguồn mở về .NET 10, tìm kiếm tài liệu ứng dụng AI.",
   tagBusinessRules: "Quy tắc nghiệp vụ",
   tagDatabaseQueries: "Truy vấn CSDL",
   tagDocumentAI: "AI tài liệu",
@@ -143,7 +143,7 @@ const vi = {
   vtExp3: "Lọc kết quả theo người dùng và vai trò. Qua MCP, tác nhân LibreChat chỉ được gọi quy trình Langflow đã cấp quyền.",
   vtExperienceType: "03/2026 – 06/2026",
   vtFlowNote: "Sơ đồ minh họa quy trình, không thể hiện chi tiết hệ thống nội bộ.",
-  vtIntro: "Tôi xây dựng các microservice .NET Core theo Clean Architecture và giao diện React/TypeScript để cấu hình từng bước và theo dõi mỗi lần chạy quy trình.",
+  vtIntro: "Xây dựng các microservice .NET Core theo Clean Architecture và giao diện React/TypeScript để cấu hình từng bước và theo dõi mỗi lần chạy quy trình.",
   vtRole: "Kỹ sư phần mềm · Hệ thống doanh nghiệp & AI (.NET Core, React, TypeScript)",
   webDeliveryLabel: "Frontend & triển khai",
   workflow: "QUẢN LÝ NỘI DUNG · QUY TRÌNH NGHIỆP VỤ",
@@ -256,8 +256,8 @@ new ResizeObserver(highlight).observe(document.body);
 highlight();
 
 function revealProject() {
-  if (location.hash !== '#businessforge') return;
-  const project = document.getElementById('businessforge');
+  if (location.hash !== '#businessforge' && location.hash !== '#docmind-rag') return;
+  const project = document.getElementById(location.hash.slice(1));
   if (!project) return;
   const details = project.querySelector('details');
   if (details) details.open = true;
