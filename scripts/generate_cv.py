@@ -162,10 +162,10 @@ def draw_footer(c: canvas.Canvas, reg_font: str, page_label: str) -> None:
 
 CV_EN = {
     "filename": "Pham-Minh-Hieu-CV-EN.pdf",
-    "title": "Phạm Minh Hiếu | Software Engineer · .NET, React & AI",
+    "title": "Phạm Minh Hiếu | Software Engineer | C# / .NET Core",
     "subject": "Software Engineer (C#, ASP.NET Core, React, TypeScript & AI Integration)",
-    "subtitle": "Software Engineer | .NET, React & AI",
-    "subtitle_p2": "Software Engineer | .NET, React & AI",
+    "subtitle": "Software Engineer | C# / .NET Core",
+    "subtitle_p2": "Software Engineer | C# / .NET Core",
     "contacts_left": [
         ("Phone", "097 340 9127", "tel:+84973409127"),
         ("Email", "hieu.phamgc@gmail.com", "mailto:hieu.phamgc@gmail.com"),
@@ -187,8 +187,10 @@ CV_EN = {
     "skills": [
         ("Backend", "C#, .NET Core, ASP.NET Core MVC, REST APIs, Entity Framework Core"),
         ("Databases", "SQL Server, PostgreSQL (pgvector, ltree), MySQL, Elasticsearch"),
-        ("Architecture & DevOps", "Microservices, Clean Architecture, Repository Pattern, Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"),
-        ("Frontend & Testing", "React, TypeScript, Next.js, Tailwind CSS, xUnit, Integration Testing, Playwright"),
+        ("Architecture", "Microservices, Clean Architecture, Repository Pattern"),
+        ("DevOps", "Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"),
+        ("Frontend", "React, TypeScript, Next.js, Tailwind CSS"),
+        ("Testing", "xUnit, Integration Testing, Playwright"),
         ("Security", "JWT, SSO, RBAC, ACL"),
         ("AI Integration", "OCR, RAG, AI Agents, MCP"),
     ],
@@ -227,7 +229,7 @@ CV_EN = {
     "bf_url_label": "github.com/hieugc/businessforge",
     "bf_url": "https://github.com/hieugc/businessforge",
     "bf_bullets": [
-        "Built a .NET 10 control plane and React 19 Studio that turns versioned data models and business rules into standalone .NET, PostgreSQL and React applications.",
+        "Built a .NET 10 control plane and React 19 Studio (Mermaid ERD/Flow/Sequence designers, 7 UI libraries, and idempotent PostgreSQL background jobs) to turn versioned models and business rules into standalone .NET, PostgreSQL, and React apps.",
         "Implemented C# and TypeScript code generation for entity relationships (1:1, 1:N, N:1, N:N) with dependency ordering, cycle validation and GitHub App publishing, covered by <b>15 passing relationship contract tests</b>.",
         "Exported and booted generated <b>CRM, HRM and Inventory</b> starters in clean containers, passing <b>17 structural checks</b> (CRM: 7, HRM: 5, Inventory: 5), Release builds, Playwright UI checks and GitHub Actions CI on main.",
     ],
@@ -236,8 +238,9 @@ CV_EN = {
     "dm_url_label": "github.com/hieugc/docmind-rag",
     "dm_url": "https://github.com/hieugc/docmind-rag",
     "dm_bullets": [
-        "Built an ASP.NET Core 10 REST API with EF Core and PostgreSQL 17 supporting concurrent uploads (SKIP LOCKED leases), atomic document-version replacement and tenant-isolated Local/S3 storage.",
-        "Implemented a resumable OCR pipeline and hybrid Vietnamese search (full-text + pgvector) with deterministic spreadsheet aggregation, achieving <b>92.3% Recall@3</b> vs. 76.9% vector-only across 13 multi-format queries.",
+        "Built an ASP.NET Core 10 REST API with EF Core and PostgreSQL 17 using SKIP LOCKED renewable leases for concurrent uploads, atomic document-version replacement, and tenant-isolated Local/S3 storage.",
+        "Implemented a 4-stage resumable LayoutDecoupledVision PDF pipeline (Poppler -> DocLayout-YOLO ONNX -> XY-Cut ordering -> batched Vision OCR with SHA-256 cache), 3-role AI routing, and fail-fast /health/ready checks.",
+        "Built tree-aware PostgreSQL ltree, pgvector HNSW, and Vietnamese unaccent GIN search with Full-Context 40k fast path and deterministic spreadsheet aggregation, achieving <b>92.3% Recall@3</b> vs. 76.9% vector-only across 13 multi-format queries.",
         "Developed a React 19 / Next.js 16 SSE interface linking answers to exact PDF bounding boxes, Excel rows and XML XPaths; verified with <b>315 checks</b> (87 unit, 205 PostgreSQL integration, 23 frontend) and GitHub Actions CI passing on main.",
     ],
     "edu_title": "EDUCATION",
@@ -254,10 +257,10 @@ CV_EN = {
 
 CV_VI = {
     "filename": "Pham-Minh-Hieu-CV-VI.pdf",
-    "title": "Phạm Minh Hiếu | Software Engineer · .NET, React & AI",
+    "title": "Phạm Minh Hiếu | Software Engineer | C# / .NET Core",
     "subject": "Software Engineer (C#, ASP.NET Core, React, TypeScript & tích hợp AI)",
-    "subtitle": "Software Engineer | .NET, React & AI",
-    "subtitle_p2": "Software Engineer | .NET, React & AI",
+    "subtitle": "Software Engineer | C# / .NET Core",
+    "subtitle_p2": "Software Engineer | C# / .NET Core",
     "contacts_left": [
         ("Điện thoại", "097 340 9127", "tel:+84973409127"),
         ("Email", "hieu.phamgc@gmail.com", "mailto:hieu.phamgc@gmail.com"),
@@ -279,8 +282,10 @@ CV_VI = {
     "skills": [
         ("Backend", "C#, .NET Core, ASP.NET Core MVC, REST API, Entity Framework Core"),
         ("Cơ sở dữ liệu", "SQL Server, PostgreSQL (pgvector, ltree), MySQL, Elasticsearch"),
-        ("Kiến trúc & DevOps", "Microservices, Clean Architecture, Repository Pattern, Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"),
-        ("Frontend & Kiểm thử", "React, TypeScript, Next.js, Tailwind CSS, xUnit, Kiểm thử tích hợp, Playwright"),
+        ("Kiến trúc", "Microservices, Clean Architecture, Repository Pattern"),
+        ("DevOps", "Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"),
+        ("Frontend", "React, TypeScript, Next.js, Tailwind CSS"),
+        ("Kiểm thử", "xUnit, Kiểm thử tích hợp, Playwright"),
         ("Bảo mật", "JWT, SSO, RBAC, ACL"),
         ("Tích hợp AI", "OCR, RAG, AI Agents, MCP"),
     ],
@@ -319,7 +324,7 @@ CV_VI = {
     "bf_url_label": "github.com/hieugc/businessforge",
     "bf_url": "https://github.com/hieugc/businessforge",
     "bf_bullets": [
-        "Xây dựng control plane .NET 10 và React 19 Studio chuyển đổi mô hình dữ liệu có phiên bản và quy tắc nghiệp vụ thành ứng dụng .NET, PostgreSQL và React độc lập.",
+        "Xây dựng control plane .NET 10 và React 19 Studio (thiết kế Mermaid ERD/Flow/Sequence, 7 thư viện UI, tác vụ nền PostgreSQL idempotent) để sinh ứng dụng từ mô hình có phiên bản và quy tắc nghiệp vụ; đầu ra là ứng dụng .NET, PostgreSQL và React độc lập.",
         "Phát triển tính năng sinh mã C# và TypeScript cho quan hệ thực thể (1:1, 1:N, N:1, N:N) theo thứ tự phụ thuộc, chống vòng lặp và xuất bản qua GitHub App; được bảo vệ bởi <b>15 contract test cho quan hệ thực thể</b>.",
         "Xuất và khởi chạy độc lập 3 ứng dụng <b>CRM, HRM và Inventory</b> trong container sạch, vượt qua <b>17 kiểm thử cấu trúc</b> (CRM: 7, HRM: 5, Inventory: 5), biên dịch Release, kiểm thử UI Playwright và kiểm tra CI trên GitHub Actions (nhánh main).",
     ],
@@ -328,8 +333,9 @@ CV_VI = {
     "dm_url_label": "github.com/hieugc/docmind-rag",
     "dm_url": "https://github.com/hieugc/docmind-rag",
     "dm_bullets": [
-        "Xây dựng REST API bằng ASP.NET Core 10, EF Core và PostgreSQL 17 hỗ trợ upload song song (lease SKIP LOCKED), thay thế phiên bản tài liệu đảm bảo tính toàn vẹn (atomic) và tách lưu trữ Local/S3 theo tenant.",
-        "Triển khai pipeline OCR có khả năng phục hồi và tìm kiếm kết hợp tiếng Việt (full-text + pgvector) cùng tổng hợp dữ liệu bảng tính chính xác theo quy tắc, đạt <b>Recall@3 92,3%</b> (so với 76,9% chỉ dùng vector trên 13 câu hỏi đa định dạng).",
+        "Xây dựng REST API bằng ASP.NET Core 10, EF Core và PostgreSQL 17, dùng SKIP LOCKED với cơ chế gia hạn lease để xử lý upload song song, thay thế phiên bản chỉ mục nguyên tử và tách lưu trữ Local/S3 theo tenant.",
+        "Triển khai pipeline PDF LayoutDecoupledVision 4 giai đoạn có phục hồi (Poppler -> DocLayout-YOLO ONNX -> sắp xếp XY-Cut -> Vision OCR theo lô với cache SHA-256), định tuyến AI 3 vai trò và kiểm tra sẵn sàng /health/ready.",
+        "Xây dựng tìm kiếm theo cây PostgreSQL ltree, pgvector HNSW và GIN không dấu tiếng Việt kèm lối tắt Full-Context 40k và tổng hợp bảng tính xác định, đạt <b>Recall@3 92,3%</b> (so với 76,9% chỉ dùng vector trên 13 câu hỏi đa định dạng).",
         "Phát triển giao diện React 19 / Next.js 16 SSE gắn câu trả lời với đúng bounding box PDF, dòng Excel và XML XPath; xác thực bằng <b>315 kiểm thử</b> (87 unit, 205 kiểm thử tích hợp PostgreSQL, 23 kiểm tra frontend) và vượt qua kiểm tra CI trên GitHub Actions (nhánh main).",
     ],
     "edu_title": "HỌC VẤN",
@@ -355,7 +361,7 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     body_style = ParagraphStyle(
         "cv_body",
         fontName=reg_font,
-        fontSize=9.15,
+        fontSize=9.35,
         leading=12.2,
         textColor=BODY,
     )
@@ -383,8 +389,8 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     body_p2_style = ParagraphStyle(
         "cv_body_p2",
         fontName=reg_font,
-        fontSize=9.6,
-        leading=13.5,
+        fontSize=10.2,
+        leading=14.1,
         textColor=BODY,
     )
 
@@ -434,7 +440,7 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     y = draw_section_heading(c, bold_font, cy - 10.0, data["summary_title"])
     y = draw_paragraph(c, data["summary"], summary_style, MARGIN_X, y + 3.0, CONTENT_W)
 
-    # Technical skills (6 compact rows, AI separated at bottom)
+    # Technical skills (8 compact rows, AI separated at bottom)
     y = draw_section_heading(c, bold_font, y - 13.0, data["skills_title"]) + 2.0
     for label, val in data["skills"]:
         c.setFont(bold_font, 8.95)

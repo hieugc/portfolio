@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Phạm Minh Hiếu, Software Engineer in Ho Chi Minh City. C#, .NET, React and document search. Explore BusinessForge and DocMind-RAG.">
-  <meta property="og:title" content="Phạm Minh Hiếu | Software Engineer · .NET, React &amp; AI">
+  <meta property="og:title" content="Phạm Minh Hiếu | Software Engineer | C# / .NET Core">
   <meta property="og:description" content=".NET · React · Enterprise Workflows · AI Agents · MCP">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portfolio.hieu-phamgc.workers.dev/">
-  <title>Phạm Minh Hiếu | Software Engineer · .NET, React &amp; AI</title>
+  <title>Phạm Minh Hiếu | Software Engineer | C# / .NET Core</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
@@ -37,7 +37,7 @@
       <div class="identity" id="summary">
         <p class="eyebrow"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"></path></svg><span data-i18n="location">Ho Chi Minh City, Vietnam</span></p>
         <h1 id="name">Phạm Minh Hiếu</h1>
-        <p class="role">Software Engineer · .NET, React &amp; AI</p>
+        <p class="role">Software Engineer | C# / .NET Core</p>
       </div>
       <div class="portrait-frame"><img class="portrait" src="/assets/hieu.webp" alt="Phạm Minh Hiếu" width="640" height="640" fetchpriority="high"></div>
       <div class="bio">
@@ -54,12 +54,15 @@
     <section id="skills" class="section" aria-labelledby="skills-title">
       <h2 id="skills-title" data-i18n="skillsTitle">Technical skills</h2>
       <dl class="skills-list">
-        <div><dt data-i18n="coreStackLabel">Core stack · professional</dt><dd>C#, ASP.NET Core MVC, EF Core, LINQ, REST API, Microservices, Clean Architecture</dd></div>
+        <div><dt data-i18n="coreStackLabel">Core stack · professional</dt><dd>C#, ASP.NET Core MVC, EF Core, LINQ, REST API</dd></div>
         <div><dt data-i18n="dataSecurityLabel">Data &amp; security</dt><dd>SQL Server, PostgreSQL, MySQL, Elasticsearch, SSO, JWT, RBAC, ACL</dd></div>
-        <div><dt data-i18n="webDeliveryLabel">Frontend &amp; delivery</dt><dd>React, TypeScript, JavaScript, jQuery, Bootstrap, Git Flow, GitLab, IIS, Postman</dd></div>
+        <div><dt data-i18n="webDeliveryLabel">Frontend</dt><dd>React, TypeScript, JavaScript, jQuery, Bootstrap</dd></div>
+        <div><dt data-i18n="architectureLabel">Architecture</dt><dd>Microservices, Clean Architecture, Repository Pattern</dd></div>
+        <div><dt data-i18n="devOpsLabel">DevOps</dt><dd>Git Flow, GitLab, IIS, Docker Compose, GitHub Actions, S3/MinIO, Cloudflare</dd></div>
+        <div><dt data-i18n="testingLabel">Testing</dt><dd>xUnit, integration testing, Playwright, Postman</dd></div>
         <div><dt data-i18n="secondaryLabel">Additional experience</dt><dd>ASP.NET Framework / DotNetNuke, Flutter</dd></div>
         <div><dt data-i18n="aiIntegrationLabel">AI &amp; integration · project work</dt><dd>OCR, RAG, AI Agents, MCP, Langflow, LibreChat, database connectors</dd></div>
-        <div><dt data-i18n="experimentLabel">Personal project stack</dt><dd>.NET 10, Next.js, Tailwind CSS, Docker Compose, GitHub Actions, xUnit, Playwright, S3/MinIO, Cloudflare</dd></div>
+        <div><dt data-i18n="experimentLabel">Personal project stack</dt><dd>.NET 10, Next.js, Tailwind CSS</dd></div>
       </dl>
     </section>
 
@@ -265,7 +268,7 @@
           <details>
             <summary><span data-i18n="decisions">Implementation details</span></summary>
             <ul class="bullets">
-              <li data-i18n="dm0">4-stage resumable LayoutDecoupledVision PDF pipeline (Poppler -> DocLayout-YOLO ONNX -> XY-Cut ordering -> batched Vision OCR with SHA-256 cache), 3-role AI routing, and PostgreSQL SKIP LOCKED worker leases.</li>
+              <li data-i18n="dm0">4-stage resumable LayoutDecoupledVision PDF pipeline (Poppler -> DocLayout-YOLO ONNX -> XY-Cut ordering -> batched Vision OCR with SHA-256 cache), 3-role AI routing, renewable PostgreSQL SKIP LOCKED worker leases, and fail-fast readiness checks (/health/ready).</li>
               <li data-i18n="dm1">Tree-aware PostgreSQL ltree, pgvector HNSW, and unaccent GIN search with Full-Context 40k fast path, deterministic spreadsheet aggregation, Next.js 16 SSE UI, and tenant-isolated Local/S3 storage.</li>
               <li data-i18n="dm2">Verified locally with 87 unit tests, 205 PostgreSQL integration tests, and 23 frontend contract checks across migrations, OCR recovery, and tenant isolation; GitHub Actions CI passes backend &amp; frontend gates on main.</li>
             </ul>

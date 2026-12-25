@@ -40,7 +40,7 @@ const vi = {
   diagramLibreChat: "LibreChat / Agent nhúng",
   diagramSignDecision: "Ký / Không ký",
   diagramWebUI: "Giao diện web",
-  dm0: "Pipeline PDF LayoutDecoupledVision 4 giai đoạn có phục hồi (Poppler -> DocLayout-YOLO ONNX -> sắp xếp XY-Cut -> Vision OCR theo lô với cache SHA-256), định tuyến AI 3 vai trò và worker lease PostgreSQL SKIP LOCKED.",
+  dm0: "Pipeline PDF LayoutDecoupledVision 4 giai đoạn có phục hồi (Poppler -> DocLayout-YOLO ONNX -> sắp xếp XY-Cut -> Vision OCR theo lô với cache SHA-256), định tuyến AI 3 vai trò, worker lease có thể gia hạn bằng PostgreSQL SKIP LOCKED và kiểm tra sẵn sàng /health/ready.",
   dm1: "Tìm kiếm theo cây bằng PostgreSQL ltree, pgvector HNSW và GIN không dấu tiếng Việt, hỗ trợ lối tắt Full-Context 40k token, tổng hợp bảng tính xác định, giao diện Next.js 16 SSE và lưu tệp cô lập theo tenant trên Local/S3.",
   dm2: "Xác thực cục bộ với 87 kiểm thử unit, 205 kiểm thử tích hợp PostgreSQL và 23 kiểm tra hợp đồng frontend (migration, phục hồi OCR, cô lập tenant), cùng GitHub Actions CI xanh cả backend lẫn frontend trên nhánh main.",
   dmDate: "07/2026 – Hiện tại",
@@ -145,7 +145,10 @@ const vi = {
   vtFlowNote: "Sơ đồ minh họa quy trình, không thể hiện chi tiết hệ thống nội bộ.",
   vtIntro: "Xây dựng các microservice .NET Core theo Clean Architecture và giao diện React/TypeScript để cấu hình từng bước và theo dõi mỗi lần chạy quy trình.",
   vtRole: "Kỹ sư phần mềm · Hệ thống doanh nghiệp & AI (.NET Core, React, TypeScript)",
-  webDeliveryLabel: "Frontend & triển khai",
+  webDeliveryLabel: "Frontend",
+  architectureLabel: "Kiến trúc",
+  devOpsLabel: "DevOps",
+  testingLabel: "Kiểm thử",
   workflow: "QUẢN LÝ NỘI DUNG · QUY TRÌNH NGHIỆP VỤ",
 };
 
@@ -161,7 +164,7 @@ function setLanguage(language) {
     node.textContent = dictionary[node.dataset.i18n] || english[node.dataset.i18n];
   });
   document.documentElement.lang = lang;
-  document.title = 'Phạm Minh Hiếu | Software Engineer · .NET, React & AI';
+  document.title = 'Phạm Minh Hiếu | Software Engineer | C# / .NET Core';
 
   const cvFile = lang === 'vi' ? 'Pham-Minh-Hieu-CV-VI.pdf' : 'Pham-Minh-Hieu-CV-EN.pdf';
   const cvPath = `/cv/${cvFile}`;
