@@ -18,7 +18,14 @@
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
   <header class="topbar">
     <div class="nav-shell">
-      <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"></path></svg><span data-i18n="menuLabel">Menu</span></button><nav id="main-nav" aria-label="Main navigation" data-i18n-aria="navLabel"><a href="#summary"><span data-i18n="navSummary">About</span></a><a href="#skills"><span data-i18n="navSkills">Skills</span></a><a href="#experience"><span data-i18n="navExperience">Experience</span></a><a href="#recent-work"><span data-i18n="navPersonal">Projects</span></a><a href="#education"><span data-i18n="navEducation">Education</span></a></nav>
+      <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"></path></svg><span data-i18n="menuLabel">Menu</span></button>
+      <nav id="main-nav" aria-label="Main navigation" data-i18n-aria="navLabel">
+        <a href="#summary"><span data-i18n="navSummary">About</span></a>
+        <a href="#skills"><span data-i18n="navSkills">Skills</span></a>
+        <a href="#experience"><span data-i18n="navExperience">Experience</span></a>
+        <a href="#projects"><span data-i18n="navPersonal">Projects</span></a>
+        <a href="#education"><span data-i18n="navEducation">Education</span></a>
+      </nav>
       <div class="languages" role="group" aria-label="Language">
         <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
         <button type="button" data-lang="vi" lang="vi" aria-pressed="false" aria-label="Tiếng Việt">VI</button>
@@ -27,47 +34,51 @@
   </header>
   <main id="main" class="resume">
     <section class="profile" id="top" aria-labelledby="name">
-      
-<div class="identity" id="summary">
-<p class="eyebrow"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"></path></svg><span data-i18n="location">Ho Chi Minh City, Vietnam</span></p>
-<h1 id="name">Phạm Minh Hiếu</h1>
-<p class="role">Software Engineer</p></div>
-<div class="portrait-frame"><img class="portrait" src="/assets/hieu.webp" alt="Phạm Minh Hiếu" width="640" height="640" fetchpriority="high"></div>
-<div class="bio">
-<p class="intro"><span data-i18n="summary">I have 2+ years of experience building .NET applications for businesses and public agencies. At Vũ Thảo, I built a React interface for configuring workflows and tracking each run.</span></p>
-<div class="profile-actions">
-<a class="button primary" id="download-cv" href="/cv/Pham-Minh-Hieu-CV-EN.pdf" download><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg><span data-i18n="downloadCv">Download CV</span></a>
-<a class="button" href="mailto:hieu.phamgc@gmail.com"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"></path></svg><span data-i18n="contact">Contact me</span></a>
-<a class="social" href="https://github.com/hieugc">GitHub ↗</a>
-<a class="social" href="https://www.linkedin.com/in/hieugc">LinkedIn ↗</a>
-</div></div></section><section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="identity" id="summary">
+        <p class="eyebrow"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"></path></svg><span data-i18n="location">Ho Chi Minh City, Vietnam</span></p>
+        <h1 id="name">Phạm Minh Hiếu</h1>
+        <p class="role">Software Engineer</p>
+      </div>
+      <div class="portrait-frame"><img class="portrait" src="/assets/hieu.webp" alt="Phạm Minh Hiếu" width="640" height="640" fetchpriority="high"></div>
+      <div class="bio">
+        <p class="intro"><span data-i18n="summary">I have 2+ years of experience building .NET applications for businesses and public agencies. At Vũ Thảo, I built a React interface for configuring workflows and tracking each run.</span></p>
+        <div class="profile-actions">
+          <a class="button primary" id="download-cv" href="/cv/Pham-Minh-Hieu-CV-EN.pdf" download="Pham-Minh-Hieu-CV-EN.pdf"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg><span data-i18n="downloadCv">Download CV</span></a>
+          <a class="button" href="mailto:hieu.phamgc@gmail.com"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"></path></svg><span data-i18n="contact">Contact me</span></a>
+          <a class="social" href="https://github.com/hieugc" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="social" href="https://www.linkedin.com/in/hieugc" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skills-title">
       <h2 id="skills-title" data-i18n="skillsTitle">Technical skills</h2>
       <dl class="skills-list">
-<div><dt data-i18n="coreStackLabel">Core stack · professional</dt><dd>C#, ASP.NET Core MVC, EF Core, LINQ, REST API, Microservices, Clean Architecture</dd></div>
-<div><dt data-i18n="dataSecurityLabel">Data &amp; security</dt><dd>SQL Server, PostgreSQL, MySQL, Elasticsearch, SSO, JWT, RBAC, ACL</dd></div>
-<div><dt data-i18n="webDeliveryLabel">Frontend &amp; delivery</dt><dd>React, TypeScript, JavaScript, jQuery, Bootstrap, Git Flow, GitLab, IIS, Postman</dd></div>
-<div><dt data-i18n="secondaryLabel">Additional experience</dt><dd>MySQL, ASP.NET Framework / DotNetNuke, Flutter (basic)</dd></div>
-<div><dt data-i18n="aiIntegrationLabel">AI &amp; integration · project work</dt><dd>OCR, RAG, AI Agents, MCP, Langflow, LibreChat, PostgreSQL, Elasticsearch, database connectors</dd></div>
-<div><dt data-i18n="experimentLabel">Personal project stack</dt><dd>.NET 10, Next.js, Tailwind CSS, Docker Compose, GitHub Actions, xUnit, Playwright, S3/MinIO</dd></div>
-</dl>
+        <div><dt data-i18n="coreStackLabel">Core stack · professional</dt><dd>C#, ASP.NET Core MVC, EF Core, LINQ, REST API, Microservices, Clean Architecture</dd></div>
+        <div><dt data-i18n="dataSecurityLabel">Data &amp; security</dt><dd>SQL Server, PostgreSQL, MySQL, Elasticsearch, SSO, JWT, RBAC, ACL</dd></div>
+        <div><dt data-i18n="webDeliveryLabel">Frontend &amp; delivery</dt><dd>React, TypeScript, JavaScript, jQuery, Bootstrap, Git Flow, GitLab, IIS, Postman</dd></div>
+        <div><dt data-i18n="secondaryLabel">Additional experience</dt><dd>MySQL, ASP.NET Framework / DotNetNuke, Flutter (basic)</dd></div>
+        <div><dt data-i18n="aiIntegrationLabel">AI &amp; integration · project work</dt><dd>OCR, RAG, AI Agents, MCP, Langflow, LibreChat, PostgreSQL, Elasticsearch, database connectors</dd></div>
+        <div><dt data-i18n="experimentLabel">Personal project stack</dt><dd>.NET 10, Next.js, Tailwind CSS, Docker Compose, GitHub Actions, xUnit, Playwright, S3/MinIO</dd></div>
+      </dl>
     </section>
 
     <section id="experience" class="section" aria-labelledby="experience-title">
       <h2 id="experience-title" data-i18n="experienceTitle">Work experience</h2>
-      
       <article class="experience-entry">
-  <div class="entry-heading"><h3>Vũ Thảo</h3><p class="date" data-start-date="2026-03-09" data-i18n="vtExperienceType">Mar 2026 – Jun 2026</p></div>
-  <p class="entry-role" data-i18n="vtRole">Software Engineer · .NET Core, React, TypeScript</p>
-  <p data-i18n="vtIntro">I built .NET Core microservices using Clean Architecture and a React/TypeScript interface for configuring workflow steps and tracking each run.</p>
-  <ul class="bullets">
-    <li data-i18n="vtExp1">Extracted flight and cargo data with GPT-5 and verified it against internal records before staff approval.</li>
-    <li data-i18n="vtExp2">Synced 250+ files and 25,000+ records to PostgreSQL and Elasticsearch. Added retries and checkpoints so interrupted jobs could resume.</li>
-    <li data-i18n="vtExp3">Applied role and user filters to search queries and restricted LibreChat agents to authorized Langflow workflows via MCP.</li>
-  <li data-i18n="agile">Collaborated in an Agile team using Git Flow, pull requests and daily Scrum meetings.</li></ul>
-</article>
+        <div class="entry-heading"><h3>Vũ Thảo</h3><p class="date" data-start-date="2026-03-09" data-i18n="vtExperienceType">Mar 2026 – Jun 2026</p></div>
+        <p class="entry-role" data-i18n="vtRole">Software Engineer · Enterprise Systems &amp; AI (.NET Core, React, TypeScript)</p>
+        <p data-i18n="vtIntro">I built .NET Core microservices using Clean Architecture and a React/TypeScript interface for configuring workflow steps and tracking each run.</p>
+        <ul class="bullets">
+          <li data-i18n="vtExp1">Extracted flight and cargo data with GPT-5 and verified it against internal records before staff approval.</li>
+          <li data-i18n="vtExp2">Synced 250+ files and 25,000+ records to PostgreSQL and Elasticsearch. Added retries and checkpoints so interrupted jobs could resume.</li>
+          <li data-i18n="vtExp3">Applied role and user filters to search queries and restricted LibreChat agents to authorized Langflow workflows via MCP.</li>
+          <li data-i18n="agile">Collaborated in an Agile team using Git Flow, pull requests and daily Scrum meetings.</li>
+        </ul>
+      </article>
       <article class="experience-entry">
         <div class="entry-heading"><h3>Tri Viet JSC</h3><p class="date" data-i18n="experienceDate">Jul 2023 – Dec 2025</p></div>
-        <p class="entry-role" data-i18n="experienceRole">Software Engineer (.NET) · Fullstack Developer</p>
+        <p class="entry-role" data-i18n="experienceRole">Software Engineer (.NET) · Full-stack Developer</p>
         <p data-i18n="experienceIntro">Built and deployed the Press Center platform, routing questions from 50 journalists to 5 specialists.</p>
         <ul class="bullets">
           <li data-i18n="exp1">Eliminated N+1 queries, added SQL Server indexes and tuned stored procedures and views. Deployed the application on IIS.</li>
@@ -80,45 +91,70 @@
 
     <section id="projects" class="section" aria-labelledby="projects-title">
       <h2 id="projects-title" data-i18n="projectsTitle">Work and university projects</h2>
-      
-<details class="project"><summary>
- <div class="project-top"><span class="project-number">01</span><span class="project-type" data-i18n="flightAgentType">DOCUMENT AI · OPERATIONAL VERIFICATION</span></div>
- <h3 data-i18n="flightAgentTitle">Flight Document Verification Agent</h3></summary>
- <p class="project-context" data-i18n="flightAgentContext">Vũ Thảo · Document processing / AI Agent</p>
- <p data-i18n="flightAgentDesc">An OCR and agent-assisted document verification workflow for flight-operation forms, checking extracted information against previously processed records before returning a sign / do-not-sign result.</p>
-<div class="architecture architecture-compact"><div class="architecture-flow"><span data-i18n="diagramFlightDocument">Flight document</span><b aria-hidden="true">→</b><span>OCR</span><b aria-hidden="true">→</b><span data-i18n="diagramAgentDB">Agent + DB</span><b aria-hidden="true">→</b><span data-i18n="diagramSignDecision">Sign / Do not sign</span></div><p data-i18n="vtFlowNote">Conceptual workflow illustration; no confidential system details.</p></div>
- <ul class="bullets"><li data-i18n="flightAgent1">Extracted pilot identity, flight date, flight number and transported cargo details from paper flight forms.</li>
-<li data-i18n="flightAgent2">Used an agent to query databases and cross-reference documents previously processed with OCR.</li>
-<li data-i18n="flightAgent3">Returned a sign / do-not-sign verification result based on matched records and business conditions.</li></ul>
- <ul class="tags" aria-label="Technologies" data-i18n-aria="technologiesLabel"><li>OCR</li><li data-i18n="tagDocumentAI">Document AI</li><li>AI Agent</li><li data-i18n="tagDatabaseQueries">Database queries</li><li data-i18n="tagBusinessRules">Business rules</li></ul>
-</details>
-<details class="project"><summary>
- <div class="project-top"><span class="project-number">02</span><span class="project-type" data-i18n="dynamicWorkflowType">BUSINESS PROCESS · WORKFLOW ORCHESTRATION</span></div>
- <h3 data-i18n="dynamicWorkflowTitle">Dynamic Business Workflow Platform</h3></summary>
- <p class="project-context" data-i18n="dynamicWorkflowContext">Vũ Thảo · Enterprise internal systems</p>
- <p data-i18n="dynamicWorkflowDesc">An internal platform for administering dynamic business processes: users configure parameters and step sequences, then execute workflows in an n8n-like orchestration model.</p>
- <ul class="bullets"><li data-i18n="dynamicWorkflow1">Supported configuration of dynamic business rules, parameters and execution order.</li>
-<li data-i18n="dynamicWorkflow2">Built .NET Core microservices using Clean Architecture.</li>
-<li data-i18n="dynamicWorkflow3">Built the React and TypeScript interface to configure steps and monitor each run.</li></ul>
- <ul class="tags" aria-label="Technologies" data-i18n-aria="technologiesLabel"><li data-i18n="tagWorkflowOrchestration">Workflow orchestration</li><li data-i18n="tagDynamicConfiguration">Dynamic configuration</li><li data-i18n="tagBusinessRules">Business rules</li><li data-i18n="tagMonitoringUI">Monitoring UI</li></ul>
-</details>
-<details class="project"><summary>
- <div class="project-top"><span class="project-number">03</span><span class="project-type" data-i18n="knowledgeMigrationType">DATA MIGRATION · ENTERPRISE Q&amp;A · MCP</span></div>
- <h3 data-i18n="knowledgeMigrationTitle">Enterprise Knowledge Migration &amp; Q&amp;A Agent</h3></summary>
- <p class="project-context" data-i18n="knowledgeMigrationContext">Vũ Thảo · Data integration / AI Agent</p>
- <p data-i18n="knowledgeMigrationDesc">A migration and enterprise question-answering initiative combining data from legacy systems, databases and user-uploaded documents with OCR-based indexing and permission-controlled data access.</p>
-<div class="architecture architecture-compact"><div class="architecture-flow"><span data-i18n="diagramLegacyData">Legacy DB + files</span><b aria-hidden="true">→</b><span data-i18n="diagramIndexing">OCR / indexing</span><b aria-hidden="true">→</b><span>Langflow + MCP</span><b aria-hidden="true">→</b><span data-i18n="diagramLibreChat">LibreChat / embedded agent</span></div><p data-i18n="vtFlowNote">Conceptual workflow illustration; no confidential system details.</p></div>
- <ul class="bullets"><li data-i18n="knowledgeMigration1">Migrated structured database records and prepared uploaded documents through OCR for retrieval in the new system.</li>
-<li data-i18n="knowledgeMigration2">Configured connections to SQL databases, PostgreSQL and Elasticsearch with access-control boundaries.</li>
-<li data-i18n="knowledgeMigration3">Connected data sources and Q&amp;A workflows through Langflow; exposed agent capabilities via MCP for LibreChat and embedding into internal applications.</li></ul>
- <ul class="tags" aria-label="Technologies" data-i18n-aria="technologiesLabel"><li>SQL</li><li>PostgreSQL</li><li>Elasticsearch</li><li>OCR</li><li>Langflow</li><li>MCP</li><li>LibreChat</li></ul>
-</details>
-<details class="project"><summary>
-        <div class="project-top"><span class="project-number">04</span><span class="project-type" data-i18n="government">GOVERNMENT · WEB APPLICATION</span></div>
-        <h3 data-i18n="pressTitle">Press Q&amp;A Management System</h3></summary>
+      <details class="project" open>
+        <summary>
+          <div class="project-top"><span class="project-number">01</span><span class="project-type" data-i18n="flightAgentType">DOCUMENT AI · OPERATIONAL VERIFICATION</span></div>
+          <h3 data-i18n="flightAgentTitle">Flight Document Verification Agent</h3>
+        </summary>
+        <p class="project-context" data-i18n="flightAgentContext">Vũ Thảo · Document processing / AI Agent</p>
+        <p data-i18n="flightAgentDesc">An OCR and agent-assisted document verification workflow for flight-operation forms, checking extracted information against previously processed records before returning a sign / do-not-sign result.</p>
+        <div class="architecture architecture-compact">
+          <div class="architecture-flow"><span data-i18n="diagramFlightDocument">Flight document</span><b aria-hidden="true">→</b><span>OCR</span><b aria-hidden="true">→</b><span data-i18n="diagramAgentDB">Agent + DB</span><b aria-hidden="true">→</b><span data-i18n="diagramSignDecision">Sign / Do not sign</span></div>
+          <p data-i18n="vtFlowNote">Conceptual workflow illustration; no confidential system details.</p>
+        </div>
+        <ul class="bullets">
+          <li data-i18n="flightAgent1">Extracted pilot identity, flight date, flight number and transported cargo details from paper flight forms.</li>
+          <li data-i18n="flightAgent2">Used an agent to query databases and cross-reference documents previously processed with OCR.</li>
+          <li data-i18n="flightAgent3">Returned a sign / do-not-sign verification result based on matched records and business conditions.</li>
+        </ul>
+        <ul class="tags" aria-label="Technologies" data-i18n-aria="technologiesLabel"><li>OCR</li><li data-i18n="tagDocumentAI">Document AI</li><li>AI Agent</li><li data-i18n="tagDatabaseQueries">Database queries</li><li data-i18n="tagBusinessRules">Business rules</li></ul>
+      </details>
+
+      <details class="project">
+        <summary>
+          <div class="project-top"><span class="project-number">02</span><span class="project-type" data-i18n="dynamicWorkflowType">BUSINESS PROCESS · WORKFLOW ORCHESTRATION</span></div>
+          <h3 data-i18n="dynamicWorkflowTitle">Dynamic Business Workflow Platform</h3>
+        </summary>
+        <p class="project-context" data-i18n="dynamicWorkflowContext">Vũ Thảo · Enterprise internal systems</p>
+        <p data-i18n="dynamicWorkflowDesc">An internal platform for administering dynamic business processes: users configure parameters and step sequences, then execute workflows in an n8n-like orchestration model.</p>
+        <ul class="bullets">
+          <li data-i18n="dynamicWorkflow1">Supported configuration of dynamic business rules, parameters and execution order.</li>
+          <li data-i18n="dynamicWorkflow2">Built .NET Core microservices using Clean Architecture.</li>
+          <li data-i18n="dynamicWorkflow3">Built the React and TypeScript interface to configure steps and monitor each run.</li>
+        </ul>
+        <ul class="tags" aria-label="Technologies" data-i18n-aria="technologiesLabel"><li data-i18n="tagWorkflowOrchestration">Workflow orchestration</li><li data-i18n="tagDynamicConfiguration">Dynamic configuration</li><li data-i18n="tagBusinessRules">Business rules</li><li data-i18n="tagMonitoringUI">Monitoring UI</li></ul>
+      </details>
+
+      <details class="project">
+        <summary>
+          <div class="project-top"><span class="project-number">03</span><span class="project-type" data-i18n="knowledgeMigrationType">DATA MIGRATION · ENTERPRISE Q&amp;A · MCP</span></div>
+          <h3 data-i18n="knowledgeMigrationTitle">Enterprise Knowledge Migration &amp; Q&amp;A Agent</h3>
+        </summary>
+        <p class="project-context" data-i18n="knowledgeMigrationContext">Vũ Thảo · Data integration / AI Agent</p>
+        <p data-i18n="knowledgeMigrationDesc">A migration and enterprise question-answering initiative combining data from legacy systems, databases and user-uploaded documents with OCR-based indexing and permission-controlled data access.</p>
+        <div class="architecture architecture-compact">
+          <div class="architecture-flow"><span data-i18n="diagramLegacyData">Legacy DB + files</span><b aria-hidden="true">→</b><span data-i18n="diagramIndexing">OCR / indexing</span><b aria-hidden="true">→</b><span>Langflow + MCP</span><b aria-hidden="true">→</b><span data-i18n="diagramLibreChat">LibreChat / embedded agent</span></div>
+          <p data-i18n="vtFlowNote">Conceptual workflow illustration; no confidential system details.</p>
+        </div>
+        <ul class="bullets">
+          <li data-i18n="knowledgeMigration1">Migrated structured database records and prepared uploaded documents through OCR for retrieval in the new system.</li>
+          <li data-i18n="knowledgeMigration2">Configured connections to SQL databases, PostgreSQL and Elasticsearch with access-control boundaries.</li>
+          <li data-i18n="knowledgeMigration3">Connected data sources and Q&amp;A workflows through Langflow; exposed agent capabilities via MCP for LibreChat and embedding into internal applications.</li>
+        </ul>
+        <ul class="tags" aria-label="Technologies" data-i18n-aria="technologiesLabel"><li>SQL</li><li>PostgreSQL</li><li>Elasticsearch</li><li>OCR</li><li>Langflow</li><li>MCP</li><li>LibreChat</li></ul>
+      </details>
+
+      <details class="project">
+        <summary>
+          <div class="project-top"><span class="project-number">04</span><span class="project-type" data-i18n="government">GOVERNMENT · WEB APPLICATION</span></div>
+          <h3 data-i18n="pressTitle">Press Q&amp;A Management System</h3>
+        </summary>
         <p class="project-context" data-i18n="pressContext">Press Center · Fullstack Developer · Tri Viet JSC</p>
         <p data-i18n="pressDesc">A web-based system for managing press questions and answers, with business-user access controls and data integration with external systems.</p>
-<div class="architecture" aria-label="Illustrative project technology flow" data-i18n-aria="diagramAria"><div class="architecture-flow"><span data-i18n="diagramWebUI">Web UI</span><b aria-hidden="true">→</b><span>ASP.NET APIs</span><b aria-hidden="true">→</b><span>SQL Server</span></div><p data-i18n="architectureNote">Illustrative technology flow — not a production architecture diagram.</p></div>
+        <div class="architecture" aria-label="Illustrative project technology flow" data-i18n-aria="diagramAria">
+          <div class="architecture-flow"><span data-i18n="diagramWebUI">Web UI</span><b aria-hidden="true">→</b><span>ASP.NET APIs</span><b aria-hidden="true">→</b><span>SQL Server</span></div>
+          <p data-i18n="architectureNote">Illustrative technology flow — not a production architecture diagram.</p>
+        </div>
         <ul class="bullets">
           <li data-i18n="press1">Analyzed requirements and designed MVC / client-server workflows.</li>
           <li data-i18n="press2">Removed N+1 queries and optimized SQL Server indexes, views and stored procedures.</li>
@@ -127,9 +163,12 @@
         </ul>
         <ul class="tags" aria-label="Technologies" data-i18n-aria="technologiesLabel"><li>C#</li><li>ASP.NET Core</li><li>SQL Server</li><li>Entity Framework</li><li>LINQ</li><li>jQuery</li><li>Bootstrap</li><li>IIS</li></ul>
       </details>
-      <details class="project"><summary>
-        <div class="project-top"><span class="project-number">05</span><span class="project-type" data-i18n="workflow">CONTENT MANAGEMENT · BUSINESS WORKFLOWS</span></div>
-        <h3 data-i18n="shtpTitle">Saigon Hi-Tech Park — Content Management</h3></summary>
+
+      <details class="project">
+        <summary>
+          <div class="project-top"><span class="project-number">05</span><span class="project-type" data-i18n="workflow">CONTENT MANAGEMENT · BUSINESS WORKFLOWS</span></div>
+          <h3 data-i18n="shtpTitle">Saigon Hi-Tech Park — Content Management</h3>
+        </summary>
         <p class="project-context" data-i18n="shtpContext">SHTP · Fullstack Developer · Tri Viet JSC</p>
         <p data-i18n="shtpDesc">A content management website serving multiple departments, with role-based workflows and ongoing system improvements.</p>
         <ul class="bullets">
@@ -139,16 +178,27 @@
         </ul>
         <ul class="tags" aria-label="Technologies" data-i18n-aria="technologiesLabel"><li>ASP.NET Framework</li><li>DotNetNuke</li><li>SQL Server</li><li>jQuery</li><li>Bootstrap</li></ul>
       </details>
-      <details class="project"><summary>
-        <div class="project-top"><span class="project-number">06</span><span class="project-type" data-i18n="mobile">F&amp;B · MOBILE APPLICATION</span></div>
-        <h3 data-i18n="lavictoireTitle">Lavictoire Club</h3></summary>
+
+      <details class="project">
+        <summary>
+          <div class="project-top"><span class="project-number">06</span><span class="project-type" data-i18n="mobile">F&amp;B · MOBILE APPLICATION</span></div>
+          <h3 data-i18n="lavictoireTitle">Lavictoire Club</h3>
+        </summary>
         <p class="project-context" data-i18n="lavictoireContext">F&amp;B mobile application · Mobile Developer · Tri Viet JSC</p>
-        <p data-i18n="lavictoireDesc">Contributed to an F&amp;B mobile app in Flutter, connecting screens to backend services.</p><ul class="bullets"><li data-i18n="lavictoire1">Implemented Flutter screens and data-entry interactions.</li><li data-i18n="lavictoire2">Integrated REST endpoints and exchanged data between the mobile app and backend.</li><li data-i18n="lavictoire3">Worked with the team on feature integration and delivery.</li></ul>
+        <p data-i18n="lavictoireDesc">Contributed to an F&amp;B mobile app in Flutter, connecting screens to backend services.</p>
+        <ul class="bullets">
+          <li data-i18n="lavictoire1">Implemented Flutter screens and data-entry interactions.</li>
+          <li data-i18n="lavictoire2">Integrated REST endpoints and exchanged data between the mobile app and backend.</li>
+          <li data-i18n="lavictoire3">Worked with the team on feature integration and delivery.</li>
+        </ul>
         <ul class="tags" aria-label="Technologies" data-i18n-aria="technologiesLabel"><li>Flutter</li><li>REST API</li><li data-i18n="mobileIntegration">Mobile integration</li></ul>
       </details>
-      <details class="project"><summary>
-        <div class="project-top"><span class="project-number">07</span><span class="project-type" data-i18n="academic">GRADUATION PROJECT · WEB APPLICATION</span></div>
-        <h3 data-i18n="houseTitle">House Exchange Support System</h3></summary>
+
+      <details class="project">
+        <summary>
+          <div class="project-top"><span class="project-number">07</span><span class="project-type" data-i18n="academic">GRADUATION PROJECT · WEB APPLICATION</span></div>
+          <h3 data-i18n="houseTitle">House Exchange Support System</h3>
+        </summary>
         <p class="project-context" data-i18n="houseContext">HCMC University of Technology · Fullstack Developer</p>
         <p data-i18n="houseDesc">A .NET web application supporting house exchange, with user and transaction data, real-time chat and location-based property information.</p>
         <ul class="bullets">
@@ -160,18 +210,85 @@
       </details>
     </section>
 
-    <section id="recent-work" class="section"><h2><span data-i18n="featured">Personal projects</span></h2><div class="duo"><article class="feature bf" id="businessforge"><header><div class="icon"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg></div><h3>BusinessForge</h3></header><p><span data-i18n="bfDesc">I built a tool that turns a data model and business rules into a standalone starter app with a .NET API, EF Core models and a React frontend.</span></p><div class="tech">.NET 10 · React 19 · TypeScript · EF Core · PostgreSQL</div><div class="result"><strong><span data-i18n="bfResult">3 standalone apps verified</span></strong><p><span data-i18n="bfInfo">CRM, HRM and Inventory passed 17 structural tests in the 18 Dec 2026 acceptance run.</span></p></div><details><summary><span data-i18n="bfDetails">Architecture and test results</span></summary><div class="bf-detail"><h4><span data-i18n="bfHow">From a business rule to working code</span></h4><p class="bf-example"><span data-i18n="bfExample">In the CRM example, one lead can have several contacts. Deleting that lead must keep the contacts. The model defines this rule once. The generated database clears the link without deleting the contact records.</span></p><ol class="bf-steps"><li><h5><span data-i18n="bfStage0">Visual modeling</span></h5><p><span data-i18n="bfStep0">In React Studio, users connect entities, set relationship types and simulate workflows on a React Flow canvas. They can inspect each step before saving a revision.</span></p></li><li><h5><span data-i18n="bfStage1">Code generation</span></h5><p><span data-i18n="bfStep1">I built a compiler that checks types and relationships, then orders generation steps by dependency. It rejects cycles and conflicting output paths before writing C# and TypeScript.</span></p></li><li><h5><span data-i18n="bfStage2">Background jobs</span></h5><p><span data-i18n="bfStep2">The .NET API stores jobs in PostgreSQL. Repeating the same request with the same key returns the existing job. If a worker stops responding, another worker can take over and only the current attempt can publish results.</span></p></li><li><h5><span data-i18n="bfStage3">Independent builds</span></h5><p><span data-i18n="bfStep3">Each job records the exact model, architecture profile and tool versions. The export step checks the Release build, architecture rules and generated tests before packaging the source as a ZIP.</span></p></li></ol><h4><span data-i18n="bfChecks">What the acceptance run checked</span></h4><p><span data-i18n="bfChecksBody">The test harness stopped Studio and the control API, verified each ZIP, and launched the exported app in a clean environment. Playwright checked that the UI loaded. Database tests exercised the following rules.</span></p><table><thead><tr><th scope="col"><span data-i18n="bfApp">App</span></th><th scope="col"><span data-i18n="bfRule">Example database rule</span></th><th scope="col"><span data-i18n="bfPassed">Structural tests passed</span></th></tr></thead><tbody><tr><th scope="row">CRM</th><td><span data-i18n="bfCRM">Keep contacts when their lead is deleted.</span></td><td>7</td></tr><tr><th scope="row">HRM</th><td><span data-i18n="bfHRM">Block deletion of an employee with leave requests.</span></td><td>5</td></tr><tr><th scope="row">Inventory</th><td><span data-i18n="bfInventory">Reject duplicate product codes (SKUs).</span></td><td>5</td></tr></tbody></table><p class="bf-contract"><span data-i18n="bfContract">A separate suite passed 15 relationship contract tests covering one-to-one, one-to-many, many-to-one and many-to-many mappings in C# and TypeScript.</span></p></div></details></article><article class="feature dm"><header><div class="icon"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M10 21H4V3h10l5 5v3M14 3v6h5M7 9h3M7 13h3M19 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0m-1 3 4 4"></path></svg></div><h3>DocMind-RAG</h3></header><p><span data-i18n="dmDesc">Ask questions in Vietnamese, compare search results and open the exact passage cited in a PDF.</span></p><div class="tech">ASP.NET Core 10 · PostgreSQL 17 · Next.js 16</div><div class="result"><strong><span data-i18n="dmResult">92.3% Recall@3</span></strong><p><span data-i18n="dmInfo">Hybrid search vs. 76.9% for vector search alone on 13 questions across 5 sample files.</span></p></div><details><summary><span data-i18n="decisions">Implementation details</span></summary><ul class="bullets"><li><span data-i18n="dm0">Kept the previous document searchable while indexing its replacement. PostgreSQL SKIP LOCKED and renewable leases let workers process uploads in parallel and recover abandoned jobs.</span></li><li><span data-i18n="dm1">Streamed answers with React 19 and Next.js 16. Isolated each tenant’s files in local or S3-compatible storage.</span></li><li><span data-i18n="dm2">Configured GitHub Actions for API and frontend checks. All 76 xUnit tests passed locally on v3.0.1, including migrations and tenant isolation.</span></li></ul><a class="repo" href="https://github.com/hieugc/docmind-rag">GitHub ↗</a></details></article></div><details class="cad"><summary><span data-i18n="moreCad">Another prototype · CAD Agent Platform</span></summary><p data-i18n="cadDesc">Personal prototype exploring chat-driven parametric CAD workflows using .NET services, PostgreSQL and FreeCAD workers. Development is ongoing; functionality varies by environment.</p>
-</details></section><section id="education" class="section" aria-labelledby="education-title">
+    <section id="recent-work" class="section">
+      <h2><span data-i18n="featured">Personal projects</span></h2>
+      <div class="duo">
+        <article class="feature bf" id="businessforge">
+          <header>
+            <div class="icon"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg></div>
+            <div class="feature-heading">
+              <h3>BusinessForge</h3>
+              <span class="project-timeline" data-i18n="bfDate">Dec 2026</span>
+            </div>
+          </header>
+          <p><span data-i18n="bfDesc">I built a .NET control plane and React Studio that turns versioned data models, flows, and business rules into standalone .NET, PostgreSQL, and React apps.</span></p>
+          <div class="tech">.NET 10 · React 19 · TypeScript · EF Core · PostgreSQL · GitHub Actions</div>
+          <div class="result"><strong><span data-i18n="bfResult">3 standalone apps &amp; CI verified</span></strong><p><span data-i18n="bfInfo">CRM, HRM, and Inventory passed 17 clean-room structural checks (Dec 2026); Studio v3 Flow/Sequence designers and GitHub App client pass GitHub Actions CI.</span></p></div>
+          <details>
+            <summary><span data-i18n="bfDetails">Architecture and test results</span></summary>
+            <div class="bf-detail">
+              <h4><span data-i18n="bfHow">From a business rule to working code</span></h4>
+              <p class="bf-example"><span data-i18n="bfExample">In the CRM example, one lead can have several contacts. Deleting that lead must keep the contacts. The model defines this rule once. The generated database clears the link without deleting the contact records.</span></p>
+              <ol class="bf-steps">
+                <li><h5><span data-i18n="bfStage0">Visual modeling</span></h5><p><span data-i18n="bfStep0">In React Studio, users model entities, Mermaid ERD/Flow and Sequence diagrams, configure a 7-library App Designer (25 wireframes), and inspect steps before saving a revision.</span></p></li>
+                <li><h5><span data-i18n="bfStage1">Code generation</span></h5><p><span data-i18n="bfStep1">The compiler validates types and relationships, orders generation steps by dependency, and rejects cycles or path conflicts before emitting C# and TypeScript.</span></p></li>
+                <li><h5><span data-i18n="bfStage2">Background jobs &amp; GitHub</span></h5><p><span data-i18n="bfStep2">The .NET ControlApi persists jobs in PostgreSQL with idempotency keys and lease takeover, while a live GitHub App client mints scoped tokens to publish generated repositories.</span></p></li>
+                <li><h5><span data-i18n="bfStage3">Independent builds &amp; CI</span></h5><p><span data-i18n="bfStep3">Each export records exact model and tool versions, verifies Release builds, architecture boundaries, and generated tests, and matches green GitHub Actions quality gates.</span></p></li>
+              </ol>
+              <h4><span data-i18n="bfChecks">What the acceptance run checked</span></h4>
+              <p><span data-i18n="bfChecksBody">The test harness stopped Studio and ControlApi, verified each ZIP, and booted the exported app in a clean container. Playwright verified the UI loaded, Gemini benchmark runs persisted 15/15 live evaluations in PostgreSQL, and database tests checked these rules:</span></p>
+              <table>
+                <thead><tr><th scope="col"><span data-i18n="bfApp">App</span></th><th scope="col"><span data-i18n="bfRule">Example database rule</span></th><th scope="col"><span data-i18n="bfPassed">Structural tests passed</span></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">CRM</th><td><span data-i18n="bfCRM">Keep contacts when their lead is deleted.</span></td><td>7</td></tr>
+                  <tr><th scope="row">HRM</th><td><span data-i18n="bfHRM">Block deletion of an employee with leave requests.</span></td><td>5</td></tr>
+                  <tr><th scope="row">Inventory</th><td><span data-i18n="bfInventory">Reject duplicate product codes (SKUs).</span></td><td>5</td></tr>
+                </tbody>
+              </table>
+              <p class="bf-contract"><span data-i18n="bfContract">A separate suite passed 15 relationship contract tests covering one-to-one, one-to-many, many-to-one and many-to-many mappings in C# and TypeScript.</span></p>
+            </div>
+            <a class="repo" href="https://github.com/hieugc/businessforge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </details>
+        </article>
+
+        <article class="feature dm">
+          <header>
+            <div class="icon"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M10 21H4V3h10l5 5v3M14 3v6h5M7 9h3M7 13h3M19 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0m-1 3 4 4"></path></svg></div>
+            <div class="feature-heading">
+              <h3>DocMind-RAG</h3>
+              <span class="project-timeline" data-i18n="dmDate">Jul 2026 – Present</span>
+            </div>
+          </header>
+          <p><span data-i18n="dmDesc">Ask questions in Vietnamese across PDFs, spreadsheets, and XML, compare search pipelines, and open exact cited bounding boxes, rows, or XPaths.</span></p>
+          <div class="tech">ASP.NET Core 10 · PostgreSQL 17 (pgvector) · Next.js 16 · ONNX · Docker</div>
+          <div class="result"><strong><span data-i18n="dmResult">92.3% Recall@3 · CI passing</span></strong><p><span data-i18n="dmInfo">Hybrid Vietnamese FTS + vector search vs. 76.9% vector-only on 13 multi-format queries; backend &amp; frontend CI pass on GitHub (main).</span></p></div>
+          <details>
+            <summary><span data-i18n="decisions">Implementation details</span></summary>
+            <ul class="bullets">
+              <li data-i18n="dm0">4-stage resumable LayoutDecoupledVision PDF pipeline (Poppler -> DocLayout-YOLO ONNX -> XY-Cut ordering -> batched Vision OCR with SHA-256 cache), 3-role AI routing, and PostgreSQL SKIP LOCKED worker leases.</li>
+              <li data-i18n="dm1">Tree-aware PostgreSQL ltree, pgvector HNSW, and unaccent GIN search with Full-Context 40k fast path, deterministic spreadsheet aggregation, Next.js 16 SSE UI, and tenant-isolated Local/S3 storage.</li>
+              <li data-i18n="dm2">Verified locally with 87 unit tests, 205 PostgreSQL integration tests, and 23 frontend contract checks across migrations, OCR recovery, and tenant isolation; GitHub Actions CI passes backend &amp; frontend gates on main.</li>
+            </ul>
+            <a class="repo" href="https://github.com/hieugc/docmind-rag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </details>
+        </article>
+      </div>
+      <details class="cad"><summary><span data-i18n="moreCad">Another prototype · CAD Agent Platform</span></summary><p data-i18n="cadDesc">Private prototype exploring parametric CAD/BIM workflows with .NET 10, React, PostgreSQL, MCP, and FreeCAD/Open CASCADE workers (FeatureGraph constraints and TechDraw PDF pipeline); active development with native execution depending on environment.</p></details>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="education-title">
       <h2 id="education-title" data-i18n="educationTitle">Education &amp; languages</h2>
       <div class="entry-heading"><h3 data-i18n="university">HCMC University of Technology</h3><p class="date">2019 – 2023</p></div>
       <p class="entry-role" data-i18n="universityVI">Đại học Bách Khoa TP. Hồ Chí Minh</p>
       <p><strong data-i18n="majorLabel">Major:</strong> <span data-i18n="major">Computer Science</span> <span class="divider">/</span> <strong>GPA:</strong> 7.0/10</p>
       <p><strong data-i18n="ieltsLabel">English:</strong> <span data-i18n="ieltsScore">IELTS Academic 5.5 (CEFR B2) · Dec 2026</span></p>
-    <p><span data-i18n="jp">Japanese · Currently studying at JLPT N4 level.</span></p></section>
+      <p><span data-i18n="jp">Japanese · Currently studying at JLPT N4 level.</span></p>
+    </section>
 
     <footer class="footer">
       <div><p class="footer-title" data-i18n="footerTitle">Open to .NET, full-stack and AI integration roles.</p><a href="mailto:hieu.phamgc@gmail.com">hieu.phamgc@gmail.com <span aria-hidden="true">↗</span></a></div>
-      <button type="button" class="button print-button" id="print-cv"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7zM17 11h.01"></path></svg><span data-i18n="print">Print / Save PDF</span></button><a class="back-top" href="#top" data-i18n="backTop">Back to top ↑</a>
+      <a class="button print-button" id="print-cv" href="/cv/Pham-Minh-Hieu-CV-EN.pdf" download="Pham-Minh-Hieu-CV-EN.pdf"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg><span data-i18n="print">Print / Save PDF</span></a>
+      <a class="back-top" href="#top" data-i18n="backTop">Back to top ↑</a>
       <p class="colophon">© <span id="year">2026</span> <span data-i18n="footerName">Pham Minh Hieu</span> <span>·</span> .NET / AI Integration</p>
     </footer>
   </main>
