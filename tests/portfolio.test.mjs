@@ -78,6 +78,7 @@ test('Print/Save PDF button exports active CV PDF and external links open safely
 
 test('UI regressions remain fixed in styles.css and synced copy matches GitHub/CV', () => {
   assert.match(css, /\.topbar\s*\{[\s\S]*background:\s*#ffffff/);
+  assert.ok(!/\.languages\s*\{[^}]*overflow:\s*hidden/.test(css), '.languages must not clip focus-visible outlines');
   assert.match(css, /\.skills-list\s*>\s*div\s*\{[\s\S]*grid-template-columns:\s*270px\s+1fr/);
   const maxWidth400Block = css.slice(css.indexOf('@media screen and (max-width: 400px)'));
   assert.match(maxWidth400Block, /\.bf-detail table\s*\{[\s\S]*overflow-wrap:\s*normal/);
@@ -87,6 +88,7 @@ test('UI regressions remain fixed in styles.css and synced copy matches GitHub/C
   assert.match(html, /Software Engineer \(\.NET\) · Full-stack Developer/);
   assert.match(html, /https:\/\/github\.com\/hieugc\/businessforge/);
   assert.match(html, /https:\/\/github\.com\/hieugc\/docmind-rag/);
+  assert.ok(!/CAD Agent Platform/i.test(html), 'Removed CAD Agent Platform block must not appear in public/index.html');
   assert.match(html, /87 unit tests, 205 PostgreSQL integration tests, and 23 frontend contract checks/);
   assert.match(workerJs, /env\.ASSETS\.fetch/);
   assert.match(workerJs, /status:\s*405/);
