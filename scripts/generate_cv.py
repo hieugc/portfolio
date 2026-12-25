@@ -180,8 +180,8 @@ CV_EN = {
     "summary": (
         "Software Engineer with nearly 3 years of experience developing enterprise applications using C#, "
         "ASP.NET Core, SQL Server and REST APIs. Experienced in microservices, Clean Architecture, database "
-        "optimization, React/TypeScript and IIS deployment. Actively building open-source .NET 10 and "
-        "AI-powered document search systems."
+        "optimization, React/TypeScript and IIS deployment. "
+        "Hands-on experience integrating AI-powered document processing and search into business applications."
     ),
     "skills_title": "TECHNICAL SKILLS",
     "skills": [
@@ -230,8 +230,8 @@ CV_EN = {
     "bf_url": "https://github.com/hieugc/businessforge",
     "bf_bullets": [
         "Built a .NET 10 control plane and React 19 Studio (Mermaid ERD/Flow/Sequence designers, 7 UI libraries, and idempotent PostgreSQL background jobs) to turn versioned models and business rules into standalone .NET, PostgreSQL, and React apps.",
-        "Implemented C# and TypeScript code generation for entity relationships (1:1, 1:N, N:1, N:N) with dependency ordering, cycle validation and GitHub App publishing, covered by <b>15 passing relationship contract tests</b>.",
-        "Exported and booted generated <b>CRM, HRM and Inventory</b> starters in clean containers, passing <b>17 structural checks</b> (CRM: 7, HRM: 5, Inventory: 5), Release builds, Playwright UI checks and GitHub Actions CI on main.",
+        "Implemented C# and TypeScript code generation for entity relationships (1:1, 1:N, N:1, N:N) with dependency ordering, cycle validation and GitHub App publishing, covered by 15 passing relationship contract tests.",
+        "Exported and booted generated <b>CRM, HRM and Inventory</b> starters in clean containers, passing 17 structural checks (CRM: 7, HRM: 5, Inventory: 5), Release builds, Playwright UI checks and GitHub Actions CI on main.",
     ],
     "dm_heading": "DocMind-RAG | Document search and Q&A",
     "dm_dates": "Jul 2026 – Present",
@@ -239,7 +239,7 @@ CV_EN = {
     "dm_url": "https://github.com/hieugc/docmind-rag",
     "dm_bullets": [
         "Built an ASP.NET Core 10 and PostgreSQL 17 document question-answering service with resumable OCR, concurrent background jobs and tenant-isolated storage.",
-        "Combined Vietnamese full-text and vector search, retrieving relevant evidence in the top 3 for <b>12 of 13 test queries</b> (vs. 10 of 13 with vector search alone). Linked answers to exact PDF regions, Excel rows and XML paths.",
+        "Combined Vietnamese full-text and vector search, retrieving relevant evidence in the top 3 for 12 of 13 test queries (vs. 10 of 13 with vector search alone). Linked answers to exact PDF regions, Excel rows and XML paths.",
     ],
     "edu_title": "EDUCATION",
     "edu_school": "Ho Chi Minh City University of Technology (HCMUT)",
@@ -273,8 +273,8 @@ CV_VI = {
     "summary": (
         "Software Engineer với gần 3 năm kinh nghiệm phát triển ứng dụng doanh nghiệp bằng C#, ASP.NET Core, "
         "SQL Server và REST API. Có kinh nghiệm xây dựng microservices, Clean Architecture, tối ưu "
-        "cơ sở dữ liệu, React/TypeScript và triển khai IIS. Hiện đang phát triển các dự án mã nguồn mở "
-        "về .NET 10 và tìm kiếm tài liệu ứng dụng AI."
+        "cơ sở dữ liệu, React/TypeScript và triển khai IIS. "
+        "Có kinh nghiệm trực tiếp tích hợp AI để xử lý và tìm kiếm tài liệu trong các ứng dụng nghiệp vụ."
     ),
     "skills_title": "KỸ NĂNG KỸ THUẬT",
     "skills": [
@@ -323,8 +323,8 @@ CV_VI = {
     "bf_url": "https://github.com/hieugc/businessforge",
     "bf_bullets": [
         "Xây dựng control plane .NET 10 và React 19 Studio (thiết kế Mermaid ERD/Flow/Sequence, 7 thư viện UI, tác vụ nền PostgreSQL idempotent) để sinh ứng dụng từ mô hình có phiên bản và quy tắc nghiệp vụ; đầu ra là ứng dụng .NET, PostgreSQL và React độc lập.",
-        "Phát triển tính năng sinh mã C# và TypeScript cho quan hệ thực thể (1:1, 1:N, N:1, N:N) theo thứ tự phụ thuộc, chống vòng lặp và xuất bản qua GitHub App; được bảo vệ bởi <b>15 contract test cho quan hệ thực thể</b>.",
-        "Xuất và khởi chạy độc lập 3 ứng dụng <b>CRM, HRM và Inventory</b> trong container sạch, vượt qua <b>17 kiểm thử cấu trúc</b> (CRM: 7, HRM: 5, Inventory: 5), biên dịch Release, kiểm thử UI Playwright và kiểm tra CI trên GitHub Actions (nhánh main).",
+        "Phát triển tính năng sinh mã C# và TypeScript cho quan hệ thực thể (1:1, 1:N, N:1, N:N) theo thứ tự phụ thuộc, chống vòng lặp và xuất bản qua GitHub App; được bảo vệ bởi 15 contract test cho quan hệ thực thể.",
+        "Xuất và khởi chạy độc lập 3 ứng dụng <b>CRM, HRM và Inventory</b> trong container sạch, vượt qua 17 kiểm thử cấu trúc (CRM: 7, HRM: 5, Inventory: 5), biên dịch Release, kiểm thử UI Playwright và kiểm tra CI trên GitHub Actions (nhánh main).",
     ],
     "dm_heading": "DocMind-RAG | Tra cứu và hỏi đáp tài liệu",
     "dm_dates": "07/2026 – Hiện tại",
@@ -332,7 +332,7 @@ CV_VI = {
     "dm_url": "https://github.com/hieugc/docmind-rag",
     "dm_bullets": [
         "Xây dựng dịch vụ hỏi đáp tài liệu bằng ASP.NET Core 10 và PostgreSQL 17, với OCR có thể chạy tiếp sau lỗi, xử lý tác vụ nền song song và tách lưu trữ theo tenant.",
-        "Kết hợp tìm kiếm toàn văn tiếng Việt và vector: <b>12/13 truy vấn thử nghiệm</b> tìm được bằng chứng phù hợp trong 3 kết quả đầu (so với 10/13 khi chỉ dùng vector). Dẫn nguồn đến đúng vùng PDF, dòng Excel và đường dẫn XML.",
+        "Kết hợp tìm kiếm toàn văn tiếng Việt và vector: 12/13 truy vấn thử nghiệm tìm được bằng chứng phù hợp trong 3 kết quả đầu (so với 10/13 khi chỉ dùng vector). Dẫn nguồn đến đúng vùng PDF, dòng Excel và đường dẫn XML.",
     ],
     "edu_title": "HỌC VẤN",
     "edu_school": "Trường Đại học Bách khoa, ĐHQG TP.HCM",
