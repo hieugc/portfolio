@@ -28,6 +28,7 @@ MUTED = HexColor("#506679")
 RULE = HexColor("#cfdbe6")
 
 ROOT = Path(__file__).resolve().parent.parent
+IELTS_URL = "https://portfolio.hieu-phamgc.workers.dev/certificates/ielts-academic.pdf"
 PORTRAIT_PATH = ROOT / "public" / "assets" / "hieu.webp"
 OUT_PORTFOLIO_DIR = ROOT / "public" / "cv"
 OUT_PROJECTS_DIR = ROOT.parent.parent  # /Users/phamminhhieu/Projects
@@ -567,6 +568,14 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
         c.setFont(reg_font, 9.6)
         c.setFillColor(BODY)
         c.drawString(MARGIN_X, y - 9.0, line)
+        if "IELTS Academic" in line:
+            prefix = line.split("IELTS Academic", 1)[0]
+            x1 = MARGIN_X + pdfmetrics.stringWidth(prefix, reg_font, 9.6)
+            x2 = MARGIN_X + pdfmetrics.stringWidth(line, reg_font, 9.6)
+            c.linkURL(IELTS_URL, (x1, y - 11.5, x2, y + 1.0), relative=0)
+            c.setStrokeColor(ACCENT)
+            c.setLineWidth(0.45)
+            c.line(x1, y - 11.0, x2, y - 11.0)
         y -= 17.5
 
     assert y >= 48.0, f"Page 2 overflowed lower margin (remaining y={y:.1f}pt)"

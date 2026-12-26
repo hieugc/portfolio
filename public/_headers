@@ -15,3 +15,8 @@
 /cv/Pham-Minh-Hieu-CV-VI.pdf
   Content-Disposition: attachment; filename="Pham-Minh-Hieu-CV-VI.pdf"
   Cache-Control: public, max-age=3600, must-revalidate
+
+/certificates/ielts-academic.pdf
+  Content-Disposition: inline; filename="ielts-academic.pdf"
+  X-Robots-Tag: noindex, noarchive
+  Cache-Control: public, max-age=0, must-revalidate

@@ -43,6 +43,10 @@ export default {
       headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
     } else if (targetPath.startsWith('/assets/')) {
       headers.set('Cache-Control', 'public, max-age=86400, must-revalidate');
+    } else if (targetPath === '/certificates/ielts-academic.pdf') {
+      headers.set('Content-Disposition', 'inline; filename="ielts-academic.pdf"');
+      headers.set('X-Robots-Tag', 'noindex, noarchive');
+      headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
     } else if (targetPath.startsWith('/cv/')) {
       headers.set('Content-Disposition', `attachment; filename="${targetPath.split('/').pop()}"`);
       headers.set('Cache-Control', 'public, max-age=3600, must-revalidate');

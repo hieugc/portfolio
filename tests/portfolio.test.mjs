@@ -98,3 +98,34 @@ test('UI regressions remain fixed in styles.css and synced copy matches GitHub/C
   assert.match(workerJs, /status:\s*405/);
   assert.match(workerJs, /status:\s*404/);
 });
+
+test('IELTS public copy is linked from education and both CVs', () => {
+  const cert = '/certificates/ielts-academic.pdf';
+  const url = 'https://portfolio.hieu-phamgc.workers.dev' + cert;
+  const education = html.split('<section id="education"')[1].split('</section>')[0];
+  assert.ok(education.includes('id="certificates"'));
+  assert.ok(education.includes('href="' + cert + '" target="_blank" rel="noopener noreferrer"'));
+  assert.ok(education.includes('data-i18n="ieltsCertificate"'));
+  assert.equal(fs.readFileSync(path.join(pub, cert)).subarray(0, 5).toString(), '%PDF-');
+  for (const lang of ['EN', 'VI']) {
+    const pdf = fs.readFileSync(path.join(pub, 'cv', 'Pham-Minh-Hieu-CV-' + lang + '.pdf'));
+    assert.ok(pdf.includes('/URI (' + url + ')') || pdf.includes('/URI(' + url + ')'), lang + ' certificate link missing');
+  }
+});
+
+test('certificate opens inline, CVs still download', async () => {
+  const { default: worker } = await import('../src/worker.js');
+  const env = { ASSETS: { fetch: async () => new Response(null, {
+    headers: { 'Content-Type': 'application/pdf' },
+  }) } };
+  for (const method of ['GET', 'HEAD']) {
+    const base = 'https://portfolio.hieu-phamgc.workers.dev';
+    const cert = await worker.fetch(new Request(base + '/certificates/ielts-academic.pdf', { method }), env);
+    assert.equal(cert.status, 200);
+    assert.equal(cert.headers.get('Content-Type'), 'application/pdf');
+    assert.match(cert.headers.get('Content-Disposition'), /^inline;/);
+    assert.match(cert.headers.get('X-Robots-Tag'), /noindex/);
+    const cv = await worker.fetch(new Request(base + '/cv/Pham-Minh-Hieu-CV-VI.pdf', { method }), env);
+    assert.match(cv.headers.get('Content-Disposition'), /^attachment;/);
+  }
+});

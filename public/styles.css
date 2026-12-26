@@ -685,6 +685,13 @@ summary:hover h3 {
   font-weight: 600;
 }
 
+.certificate-link {
+  display: inline-block;
+  color: var(--blue);
+  font-weight: 600;
+  margin-inline-start: 0.4em;
+}
+
 #businessforge {
   scroll-margin-top: 10px;
 }

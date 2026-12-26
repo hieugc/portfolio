@@ -81,6 +81,7 @@ const vi = {
   houseContext: "Đại học Bách Khoa TP.HCM · Lập trình viên Fullstack",
   houseDesc: "Ứng dụng web .NET hỗ trợ trao đổi nhà, quản lý dữ liệu người dùng và giao dịch, tích hợp trò chuyện thời gian thực và thông tin vị trí bất động sản.",
   houseTitle: "Hệ thống hỗ trợ trao đổi nhà",
+  ieltsCertificate: "Xem chứng chỉ (PDF)",
   ieltsLabel: "Tiếng Anh:",
   ieltsScore: "IELTS Academic 5.5 · 12/2026",
   jpLabel: "Tiếng Nhật:",
