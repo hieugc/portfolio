@@ -41,6 +41,8 @@ test('all referenced local assets exist inside public/', () => {
     'app.js',
     'favicon.svg',
     'assets/hieu.webp',
+    'assets/docmind-showcase.mp4',
+    'assets/docmind-showcase-poster.png',
     'cv/Pham-Minh-Hieu-CV-EN.pdf',
     'cv/Pham-Minh-Hieu-CV-VI.pdf',
   ];
@@ -92,8 +94,11 @@ test('UI regressions remain fixed in styles.css and synced copy matches GitHub/C
   assert.ok(!/At Vũ Thảo, I built a React interface for configuring workflows/.test(html), 'Hero intro must not repeat Vũ Thảo workflow bullet');
   assert.match(appJs, /Tập trung vào Clean Architecture, tối ưu hiệu năng SQL\/API/);
   assert.match(html, /id="docmind-rag"/);
+  assert.match(html, /<video[^>]+poster="\/assets\/docmind-showcase-poster\.png"/);
+  assert.match(html, /src="\/assets\/docmind-showcase\.mp4"/);
   assert.ok(!/CAD Agent Platform/i.test(html), 'Removed CAD Agent Platform block must not appear in public/index.html');
-  assert.match(html, /87 unit tests, 205 PostgreSQL integration tests, and 23 frontend contract checks/);
+  assert.match(html, /131 unit tests, 248 PostgreSQL integration tests, and 32 frontend contract checks/);
+  assert.match(workerJs, /media-src 'self'/);
   assert.match(workerJs, /env\.ASSETS\.fetch/);
   assert.match(workerJs, /status:\s*405/);
   assert.match(workerJs, /status:\s*404/);

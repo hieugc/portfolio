@@ -259,15 +259,21 @@
               <span class="project-timeline" data-i18n="dmDate">Jul 2026 – Present</span>
             </div>
           </header>
-          <p><span data-i18n="dmDesc">Ask questions in Vietnamese across PDFs, spreadsheets, and XML, compare search pipelines, and open exact cited bounding boxes, rows, or XPaths.</span></p>
+          <p><span data-i18n="dmDesc">Ask questions in English or Vietnamese across PDFs, spreadsheets, and XML, compare search pipelines, and jump to cited bounding boxes, rows, or XPaths.</span></p>
           <div class="tech">ASP.NET Core 10 · PostgreSQL 17 (pgvector) · Next.js 16 · ONNX · Docker</div>
-          <div class="result"><strong><span data-i18n="dmResult">92.3% Recall@3 · CI passing</span></strong><p><span data-i18n="dmInfo">Hybrid Vietnamese FTS + vector search vs. 76.9% vector-only on 13 multi-format queries; backend &amp; frontend CI pass on GitHub (main).</span></p></div>
+          <div class="result"><strong><span data-i18n="dmResult">76% Recall@5 · 84.6% Citation · CI passing</span></strong><p><span data-i18n="dmInfo">Calibrated across 10 formats &amp; 25 golden queries (90% faithfulness, 100% judge coverage, 5/5 trap abstention) at $0.85 OpenAI demo spend (1.57M tokens); backend &amp; frontend CI pass on main.</span></p></div>
           <details>
             <summary><span data-i18n="decisions">Implementation details</span></summary>
+            <figure class="dm-demo">
+              <video controls playsinline muted loop preload="metadata" poster="/assets/docmind-showcase-poster.png">
+                <source src="/assets/docmind-showcase.mp4" type="video/mp4">
+              </video>
+              <figcaption data-i18n="dmVideoCaption">Silent 1080p walkthrough (86s): 4-layer architecture, cross-route upload queue, 180° OCR recovery, 3-tier RAG &amp; calibrated Eval.</figcaption>
+            </figure>
             <ul class="bullets">
-              <li data-i18n="dm0">4-stage resumable LayoutDecoupledVision PDF pipeline (Poppler -> DocLayout-YOLO ONNX -> XY-Cut ordering -> batched Vision OCR with SHA-256 cache), 3-role AI routing, renewable PostgreSQL SKIP LOCKED worker leases, and fail-fast readiness checks (/health/ready).</li>
-              <li data-i18n="dm1">Tree-aware PostgreSQL ltree, pgvector HNSW, and unaccent GIN search with Full-Context 40k fast path, deterministic spreadsheet aggregation, Next.js 16 SSE UI, and tenant-isolated Local/S3 storage.</li>
-              <li data-i18n="dm2">Verified locally with 87 unit tests, 205 PostgreSQL integration tests, and 23 frontend contract checks across migrations, OCR recovery, and tenant isolation; GitHub Actions CI passes backend &amp; frontend gates on main.</li>
+              <li data-i18n="dm0">4-stage resumable LayoutDecoupledVision PDF pipeline (Poppler -> DocLayout-YOLO ONNX 180°/90°/270° recovery -> XY-Cut ordering -> &lt;= 3200px high-DPI table/formula crops -> PromptTask Vision OCR + OcrQualityValidator), 3-role AI routing, PostgreSQL SKIP LOCKED worker leases, and fail-fast /health/ready storage &amp; OCR checks.</li>
+              <li data-i18n="dm1">Adaptive 3-tier RAG &amp; prompt hardening: natural-language/SQL spreadsheet aggregation, 40k Full-Context fast path, PostgreSQL ltree + Two-Stage Topic Routing + pgvector HNSW + 2-tier unaccent GIN FTS + ARM64 TEI Cross-Encoder (MinScore Layer-1 abstention), SHA-256 embedding cache, Next.js 16 SSE UI, and tenant-isolated Local/S3 storage.</li>
+              <li data-i18n="dm2">Verified locally and in CI with 131 unit tests, 248 PostgreSQL integration tests, and 32 frontend contract checks covering EF migrations, OCR recovery, LLM-free table math, quota caps, and tenant isolation ($0.85 spend across 1,574,930 OpenAI tokens / 1,091 requests).</li>
             </ul>
             <a class="repo" href="https://github.com/hieugc/docmind-rag" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </details>

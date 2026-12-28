@@ -239,8 +239,8 @@ CV_EN = {
     "dm_url_label": "github.com/hieugc/docmind-rag",
     "dm_url": "https://github.com/hieugc/docmind-rag",
     "dm_bullets": [
-        "Built an ASP.NET Core 10 and PostgreSQL 17 document question-answering service with resumable OCR, concurrent background jobs and tenant-isolated storage.",
-        "Combined Vietnamese full-text and vector search, retrieving relevant evidence in the top 3 for 12 of 13 test queries (vs. 10 of 13 with vector search alone). Linked answers to exact PDF regions, Excel rows and XML paths.",
+        "Built an ASP.NET Core 10, PostgreSQL 17 (pgvector), and Next.js 16 document question-answering platform with resumable 180°/90°/270° Vision OCR, High-DPI table chunking, tenant-isolated Local/S3 storage, and SKIP LOCKED background workers.",
+        "Engineered 3-tier retrieval (deterministic natural-language spreadsheet SQL, 40k Full-Context fast path, hybrid RRF + ARM64 TEI Cross-Encoder with Layer-1 Hard Abstention) across 10 formats &amp; 25 golden queries (<b>76% Recall@5 · 84.6% Citation Accuracy · 90% Faithfulness · 100% Judge Coverage · $0.85</b> OpenAI spend across 1.57M tokens); verified by 131 unit, 248 integration, and 32 contract tests.",
     ],
     "edu_title": "EDUCATION",
     "edu_school": "Ho Chi Minh City University of Technology (HCMUT)",
@@ -332,8 +332,8 @@ CV_VI = {
     "dm_url_label": "github.com/hieugc/docmind-rag",
     "dm_url": "https://github.com/hieugc/docmind-rag",
     "dm_bullets": [
-        "Xây dựng dịch vụ hỏi đáp tài liệu bằng ASP.NET Core 10 và PostgreSQL 17, với OCR có thể chạy tiếp sau lỗi, xử lý tác vụ nền song song và tách lưu trữ theo tenant.",
-        "Kết hợp tìm kiếm toàn văn tiếng Việt và vector: 12/13 truy vấn thử nghiệm tìm được bằng chứng phù hợp trong 3 kết quả đầu (so với 10/13 khi chỉ dùng vector). Dẫn nguồn đến đúng vùng PDF, dòng Excel và đường dẫn XML.",
+        "Xây dựng nền tảng hỏi đáp tài liệu đa định dạng (ASP.NET Core 10, PostgreSQL 17 pgvector, Next.js 16) với Vision OCR tự phục hồi xoay 180°/90°/270°, tách bảng nét cao, lưu trữ Local/S3 theo tenant và worker SKIP LOCKED.",
+        "Thiết kế truy xuất 3 tầng (tổng hợp bảng tính câu tự nhiên/SQL xác định, Full-Context 40k token, Hybrid RRF + TEI Cross-Encoder từ chối tất định) trên 10 định dạng &amp; 25 câu hỏi vàng (<b>76% Recall@5 · 84,6% Citation Accuracy · 90% Faithfulness · 100% Judge Coverage · $0,85</b> chi phí OpenAI cho 1,57 triệu token); xác thực bởi 131 unit, 248 integration và 32 frontend test.",
     ],
     "edu_title": "HỌC VẤN",
     "edu_school": "Trường Đại học Bách khoa, ĐHQG TP.HCM",

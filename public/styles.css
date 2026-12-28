@@ -692,6 +692,30 @@ summary:hover h3 {
   margin-inline-start: 0.4em;
 }
 
+.dm-demo {
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b1120;
+}
+
+.dm-demo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0b1120;
+}
+
+.dm-demo figcaption {
+  padding: 10px 14px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  background: #f7f9fc;
+  border-top: 1px solid var(--line);
+}
+
 #businessforge {
   scroll-margin-top: 10px;
 }
@@ -1258,7 +1282,8 @@ summary:hover h3 {
   .profile-actions,
   .print-button,
   .social,
-  .back-top {
+  .back-top,
+  .dm-demo {
     display: none !important;
   }
 
