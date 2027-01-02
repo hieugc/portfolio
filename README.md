@@ -10,10 +10,21 @@ Bilingual engineering portfolio (`EN` / `VI`) served on **Cloudflare Workers Sta
 - `public/_headers` — CSP, security headers, cache policy, and CV PDF `Content-Disposition` headers.
 - `src/worker.js` & `wrangler.jsonc` — Cloudflare Workers Static Assets handler with `405` / `404` handling and legacy asset aliases.
 - `tests/portfolio.test.mjs` — Contract tests for i18n parity, links, assets, and CSS regression guards.
-- `scripts/generate_cv.py` — ReportLab generator producing the aligned 2-page EN & VI CV PDFs in `public/cv/`.
+- `scripts/generate_cv.py` — ReportLab generator producing two-page EN/VI drafts outside the published `public/cv/` directory.
 
 ## Verify
 
 ```bash
 npm test
 ```
+
+## CV generation and release
+
+The published PDFs in `public/cv/` are the approved release artifacts. The generator writes drafts to `build/cv-drafts/` by default; it never publishes or copies into a parent project folder.
+
+```bash
+python scripts/generate_cv.py --language en
+python scripts/generate_cv.py --language vi
+```
+
+Use `pdftotext -layout` to compare each draft with its approved PDF, inspect both pages, and verify the certificate link. Copy only the reviewed language PDF into `public/cv/` when explicitly publishing an approved revision. Do not regenerate PDFs just to deploy an already approved release. Portfolio project descriptions are independent from the CV copy. After deployment, verify both live PDF downloads against the intended Git artifacts.
