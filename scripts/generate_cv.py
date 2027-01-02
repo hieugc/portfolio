@@ -3,8 +3,8 @@
 
 from __future__ import annotations
 
+import argparse
 import io
-import shutil
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 IELTS_URL = "https://portfolio.hieu-phamgc.workers.dev/certificates/ielts-academic.pdf"
 PORTRAIT_PATH = ROOT / "public" / "assets" / "hieu.webp"
 OUT_PORTFOLIO_DIR = ROOT / "public" / "cv"
-OUT_PROJECTS_DIR = ROOT.parent.parent  # /Users/phamminhhieu/Projects
+DRAFT_DIR = ROOT / 'build' / 'cv-drafts'
 
 
 def register_fonts() -> tuple[str, str]:
@@ -51,6 +51,7 @@ def register_fonts() -> tuple[str, str]:
             Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
             "ArialCV",
         ),
+        (Path("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"), Path("/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"), "NotoSans"),
     ]
     for reg_path, bold_path, name in candidates:
         if reg_path.exists() and bold_path.exists():
@@ -163,10 +164,10 @@ def draw_footer(c: canvas.Canvas, reg_font: str, page_label: str) -> None:
 
 CV_EN = {
     "filename": "Pham-Minh-Hieu-CV-EN.pdf",
-    "title": "Phạm Minh Hiếu | Software Engineer | C# / .NET Core",
+    "title": "Phạm Minh Hiếu | Software Engineer",
     "subject": "Software Engineer (C#, ASP.NET Core, React, TypeScript & AI Integration)",
-    "subtitle": "Software Engineer | C# / .NET Core",
-    "subtitle_p2": "Software Engineer | C# / .NET Core",
+    "subtitle": "Software Engineer",
+    "subtitle_p2": "Software Engineer",
     "contacts_left": [
         ("Phone", "097 340 9127", "tel:+84973409127"),
         ("Email", "hieu.phamgc@gmail.com", "mailto:hieu.phamgc@gmail.com"),
@@ -178,79 +179,45 @@ CV_EN = {
         ("Portfolio", "portfolio.hieu-phamgc.workers.dev", "https://portfolio.hieu-phamgc.workers.dev/"),
     ],
     "summary_title": "SUMMARY",
-    "summary": (
-        "Software Engineer with nearly 3 years of experience developing enterprise applications using C#, "
-        "ASP.NET Core, SQL Server and REST APIs. Experienced in microservices, Clean Architecture, database "
-        "optimization, React/TypeScript and IIS deployment. "
-        "Hands-on experience integrating AI-powered document processing and search into business applications."
-    ),
+    "summary": "Software engineer with nearly 3 years of experience building enterprise applications with C#, ASP.NET Core and React. Experienced in database design, SQL query optimization and REST API integration. Used AI to extract data from documents, verify it against existing records and help users find relevant information.",
     "skills_title": "TECHNICAL SKILLS",
-    "skills": [
-        ("Backend", "C#, .NET Core, ASP.NET Core MVC, REST APIs, Entity Framework Core"),
-        ("Databases", "SQL Server, PostgreSQL (pgvector, ltree), MySQL, Elasticsearch"),
-        ("Architecture", "Microservices, Clean Architecture, Repository Pattern"),
-        ("DevOps", "Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"),
-        ("Frontend", "React, TypeScript, Next.js, Tailwind CSS"),
-        ("Testing", "xUnit, Integration Testing, Playwright"),
-        ("Security", "JWT, SSO, RBAC, ACL"),
-        ("AI Integration", "OCR, RAG, AI Agents, MCP"),
-    ],
+    "skills": [["Backend","C#, .NET Core, ASP.NET Core MVC, REST APIs, Entity Framework Core"],["Databases","PostgreSQL (pgvector, ltree), SQL Server, MySQL, Elasticsearch"],["Data integration","ETL pipelines, batch imports, data validation, reconciliation, error handling, schema migrations"],["Testing","Unit testing with xUnit, integration testing, Playwright"],["Architecture","Microservices, Clean Architecture, Repository Pattern"],["DevOps","Git, GitHub Actions, Docker Compose, IIS, S3/MinIO, Cloudflare"],["Frontend","React, TypeScript, Next.js, Tailwind CSS"],["Security","JWT, SSO, RBAC, ACL"],["AI integration","OCR, RAG, AI agents, MCP"]],
     "exp_title": "PROFESSIONAL EXPERIENCE",
     "vt_dates": "Mar 2026 – Jun 2026",
     "vt_role": "Software Engineer | Enterprise Systems & AI (.NET Core, React, TypeScript)",
-    "vt_sub1": "Configurable workflow engine",
-    "vt_sub1_bullets": [
-        "Built .NET Core microservices using Clean Architecture and a React/TypeScript interface for configuring workflow steps, setting parameters and tracking each run.",
-    ],
-    "vt_sub2": "Flight record reconciliation and document search",
-    "vt_sub2_bullets": [
-        "Used GPT-5 to extract flight and cargo data from scanned documents as JSON. Integrated internal APIs to verify records before staff approval.",
-        "Synced 250+ files and 25,000+ legacy records to PostgreSQL and Elasticsearch, adding file hashing, retries and checkpoints so scheduled Langflow jobs resume cleanly after failures.",
-        "Applied user and role filters to PostgreSQL and Elasticsearch queries and restricted LibreChat agents to authorized Langflow workflows via MCP.",
-    ],
-    "vt_agile": "Agile team workflow: Git Flow, pull requests and daily Scrum.",
+    "vt_sub1": "Data migration and flight record reconciliation",
+    "vt_sub1_bullets": ["Migrated 25,000+ legacy records and 250+ files to PostgreSQL and Elasticsearch. Added file hashing, retries and checkpoints so scheduled Langflow jobs could resume after interruptions.","Extracted flight and cargo details from scanned forms as JSON using GPT-5. Integrated internal APIs to validate the data against existing records before staff approval.","Applied user and role filters to PostgreSQL and Elasticsearch queries. Used MCP to limit each LibreChat agent to authorized Langflow workflows."],
+    "vt_sub2": "Configurable workflow engine",
+    "vt_sub2_bullets": ["Built .NET Core microservices using Clean Architecture and a React/TypeScript interface for configuring workflow steps, setting parameters and monitoring each run."],
+    "vt_agile": "Used Git Flow, submitted pull requests for review and shared progress in daily Scrum meetings.",
     "tv_dates": "Jul 2023 – Dec 2025",
     "tv_role": "Software Engineer (.NET) | Full-stack Developer",
-    "tv_sub1": "Press Center platform",
-    "tv_sub1_bullets": [
-        "Built and deployed an ASP.NET Core MVC and SQL Server application routing questions from 50 journalists to 5 specialists.",
-        "Integrated REST APIs to sync journalist and department directories for single sign-on (SSO) and role-based access control (RBAC).",
-        "Eliminated N+1 queries, added SQL Server indexes and tuned stored procedures and views. Managed deployments on IIS.",
-        "Combined TF-IDF with OpenAI embeddings in SQL Server to flag duplicate questions phrased differently.",
-    ],
+    "tv_sub1": "Press Center Q&A platform",
+    "tv_sub1_bullets": ["Analyzed requirements and built an ASP.NET Core MVC and SQL Server application to route questions from 50 journalists to 5 specialists. Deployed and maintained the application on IIS.","Integrated REST APIs to sync journalist and department directories for SSO and role-based access control.","Eliminated N+1 queries, added SQL Server indexes and tuned stored procedures and views.","Combined TF-IDF and OpenAI embeddings in SQL Server to flag duplicate questions phrased differently."],
     "tv_sub2": "Healthcare, public services and telecom applications",
-    "tv_sub2_bullets": [
-        "Refactored a .NET Core MVC application with the Repository Pattern so web and API layers share data access logic.",
-        "Built DotNetNuke modules for the Saigon Hi-Tech Park portal and optimized Ruby on Rails and MySQL queries for a telecom station map.",
-        "Developed Flutter MVVM prototypes, including a nursing checklist app, and distributed builds via TestFlight and Google Play Console.",
-    ],
+    "tv_sub2_bullets": ["Used the Repository Pattern to share data access logic across .NET Core MVC and API layers.","Built DotNetNuke publishing modules for Saigon Hi-Tech Park. Optimized MySQL queries in a Ruby on Rails application that mapped telecom stations.","Built Flutter apps using MVVM, including a task checklist for nurses. Distributed test builds through TestFlight and Google Play Console."],
     "projects_title": "PERSONAL PROJECTS",
     "bf_heading": "BusinessForge | .NET and React application generator",
     "bf_dates": "Dec 2026",
     "bf_url_label": "github.com/hieugc/businessforge",
     "bf_url": "https://github.com/hieugc/businessforge",
-    "bf_bullets": [
-        "Built a .NET 10 control plane and React 19 Studio (Mermaid ERD/Flow/Sequence designers, 7 UI libraries, and idempotent PostgreSQL background jobs) to turn versioned models and business rules into standalone .NET, PostgreSQL, and React apps.",
-        "Implemented C# and TypeScript code generation for entity relationships (1:1, 1:N, N:1, N:N) with dependency ordering, cycle validation and GitHub App publishing, covered by 15 passing relationship contract tests.",
-        "Exported and booted generated <b>CRM, HRM and Inventory</b> starters in clean containers, passing 17 structural checks (CRM: 7, HRM: 5, Inventory: 5), Release builds, Playwright UI checks and GitHub Actions CI on main.",
-    ],
-    "dm_heading": "DocMind-RAG | Document search and Q&A",
+    "bf_bullets": ["Built a .NET API and React Studio that turn versioned models and business rules into standalone apps. Added Mermaid ERD, flow and sequence editors and a UI designer supporting seven component libraries.","Validated dependencies and rejected cycles before generating C# and TypeScript for four relationship types. All 15 relationship contract tests passed.","Used idempotency keys in PostgreSQL to prevent duplicate background jobs. Integrated a GitHub App to publish generated code to standalone repositories.","Verified Release builds and ran Playwright tests for CRM, HRM and Inventory. All 17 structural checks passed in clean containers, including the check for duplicate product codes."],
+    "dm_heading": "DocMind-RAG | Vietnamese document search and Q&A",
     "dm_dates": "Jul 2026 – Present",
     "dm_url_label": "github.com/hieugc/docmind-rag",
     "dm_url": "https://github.com/hieugc/docmind-rag",
-    "dm_bullets": [
-        "Built an ASP.NET Core 10, PostgreSQL 17 (pgvector), and Next.js 16 document question-answering platform with resumable 180°/90°/270° Vision OCR, High-DPI table chunking, tenant-isolated Local/S3 storage, and SKIP LOCKED background workers.",
-        "Engineered 3-tier retrieval (deterministic natural-language spreadsheet SQL, 40k Full-Context fast path, hybrid RRF + ARM64 TEI Cross-Encoder with Layer-1 Hard Abstention) across 10 formats &amp; 25 golden queries (<b>76% Recall@5 · 84.6% Citation Accuracy · 90% Faithfulness · 100% Judge Coverage · $0.85</b> OpenAI spend across 1.57M tokens); verified by 131 unit, 248 integration, and 32 contract tests.",
-    ],
+    "dm_bullets": ["Built a document Q&amp;A service with a Next.js interface. Users can ask questions in Vietnamese and open the exact PDF region, Excel row or XML path cited in each answer.","Stored document hierarchies with PostgreSQL ltree and combined Vietnamese full-text search (GIN) with pgvector (HNSW). Hybrid search returned relevant evidence in the top three results for 12 of 13 test queries (92.3% Recall@3), compared with 10 of 13 (76.9%) for vector search alone.","Designed a four-stage PDF pipeline that renders pages with Poppler, detects regions with DocLayout-YOLO (ONNX), determines reading order with XY-Cut and runs vision OCR in batches.","Coordinated workers with PostgreSQL SKIP LOCKED and renewable leases. Page checkpoints and a SHA-256 cache let workers resume interrupted jobs without repeating OCR on validated pages.","Isolated each tenant’s files in local or S3 storage. Configured /health/ready to return HTTP 503 when an OCR dependency is unavailable.","Ran 87 unit tests, 205 PostgreSQL integration tests and 23 frontend contract checks covering migrations, OCR recovery and tenant isolation. Backend and frontend CI passed on GitHub Actions."],
     "edu_title": "EDUCATION",
-    "edu_school": "Ho Chi Minh City University of Technology (HCMUT)",
+    "edu_school": "Ho Chi Minh City University of Technology (HCMUT), VNU-HCM",
     "edu_dates": "2019 – 2023",
-    "edu_detail": "Bachelor of Computer Science • GPA 7.0/10",
+    "edu_detail": "Bachelor of Computer Science · GPA 7.0/10",
     "lang_title": "LANGUAGES",
-    "lang_lines": [
-        "English • IELTS Academic 5.5 · Dec 2026",
-        "Japanese • Currently studying at JLPT N4 level",
-    ],
+    "lang_lines": ["English          IELTS Academic 5.5 · Dec 2026    View certificate (PDF)","Japanese         Currently studying for JLPT N4"],
+    "project_order": ["dm", "bf"],
+    "dm_stack": "ASP.NET Core 10 · PostgreSQL 17 · pgvector · Next.js 16 · ONNX · Docker",
+    "bf_stack": ".NET 10 · React 19 · TypeScript · EF Core · PostgreSQL · GitHub Actions",
+    "graduation_heading": "Graduation project | House Exchange Support System",
+    "graduation_detail": "Designed a SQL Server schema for users, transactions and exchange history. Built .NET Core MVC APIs and integrated real-time chat and a map showing property locations.",
 }
 
 
@@ -521,32 +488,23 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
 
     y = draw_section_heading(c, bold_font, PAGE_H - 80.0, data["projects_title"]) + 2.0
 
-    # BusinessForge
-    c.setFont(bold_font, 11.6)
-    c.setFillColor(INK)
-    c.drawString(MARGIN_X, y - 10.0, data["bf_heading"])
-    c.setFont(reg_font, 9.0)
-    c.setFillColor(MUTED)
-    c.drawRightString(PAGE_W - MARGIN_X, y - 10.0, data["bf_dates"])
-    y -= 23.0
-    draw_link_text(c, reg_font, 9.3, MARGIN_X, y, data["bf_url_label"], url=data["bf_url"])
-    y -= 12.0
-    for b in data["bf_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_p2_style, y, gap_after=5.5)
-
-    # DocMind-RAG
-    y -= 14.0
-    c.setFont(bold_font, 11.6)
-    c.setFillColor(INK)
-    c.drawString(MARGIN_X, y - 10.0, data["dm_heading"])
-    c.setFont(reg_font, 9.0)
-    c.setFillColor(MUTED)
-    c.drawRightString(PAGE_W - MARGIN_X, y - 10.0, data["dm_dates"])
-    y -= 23.0
-    draw_link_text(c, reg_font, 9.3, MARGIN_X, y, data["dm_url_label"], url=data["dm_url"])
-    y -= 12.0
-    for b in data["dm_bullets"]:
-        y = draw_bullet(c, bold_font, b, body_p2_style, y, gap_after=5.5)
+    # Preserve the approved language-specific project order and content.
+    for i, key in enumerate(data.get("project_order", ["bf", "dm"])):
+        if i:
+            y -= 14.0
+        c.setFont(bold_font, 11.6)
+        c.setFillColor(INK)
+        c.drawString(MARGIN_X, y - 10.0, data[f"{key}_heading"])
+        c.setFont(reg_font, 9.0)
+        c.setFillColor(MUTED)
+        c.drawRightString(PAGE_W - MARGIN_X, y - 10.0, data[f"{key}_dates"])
+        y -= 23.0
+        draw_link_text(c, reg_font, 9.3, MARGIN_X, y, data[f"{key}_url_label"], url=data[f"{key}_url"])
+        y -= 12.0
+        if data.get(f"{key}_stack"):
+            y = draw_paragraph(c, data[f"{key}_stack"], note_style, MARGIN_X, y + 2, CONTENT_W) - 3
+        for b in data[f"{key}_bullets"]:
+            y = draw_bullet(c, bold_font, b, body_p2_style, y, gap_after=3.0 if "project_order" in data else 5.5)
 
     # Education
     y = draw_section_heading(c, bold_font, y - 24.0, data["edu_title"]) + 2.0
@@ -561,6 +519,12 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
     c.setFillColor(BODY)
     c.drawString(MARGIN_X, y, data["edu_detail"])
     y -= 22.0
+
+    if data.get("graduation_heading"):
+        c.setFont(bold_font, 9.45)
+        c.setFillColor(INK)
+        c.drawString(MARGIN_X, y, data["graduation_heading"])
+        y = draw_paragraph(c, data["graduation_detail"], body_p2_style, MARGIN_X, y - 5, CONTENT_W) - 7
 
     # Languages
     y = draw_section_heading(c, bold_font, y - 8.0, data["lang_title"]) + 2.0
@@ -585,15 +549,21 @@ def build_cv(data: dict, out_path: Path, portrait: ImageReader, reg_font: str, b
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate CV drafts without changing published PDFs.")
+    parser.add_argument("--language", choices=("en", "vi", "both"), default="both")
+    parser.add_argument("--output-dir", type=Path, default=DRAFT_DIR)
+    args = parser.parse_args()
+    output = args.output_dir.resolve()
+    if output.is_relative_to((ROOT / "public").resolve()):
+        parser.error("Generate drafts outside public/ and review before copying an approved PDF.")
+    output.mkdir(parents=True, exist_ok=True)
     reg_font, bold_font = register_fonts()
     portrait = make_circular_portrait(PORTRAIT_PATH)
-    for spec in (CV_EN, CV_VI):
-        dest = OUT_PORTFOLIO_DIR / spec["filename"]
+    specs = {"en": (CV_EN,), "vi": (CV_VI,), "both": (CV_EN, CV_VI)}[args.language]
+    for spec in specs:
+        dest = output / spec["filename"]
         build_cv(spec, dest, portrait, reg_font, bold_font)
-        standalone = OUT_PROJECTS_DIR / spec["filename"]
-        if standalone.parent.exists():
-            shutil.copy2(dest, standalone)
-        print(f"Generated {dest} ({dest.stat().st_size} bytes) -> copied {standalone}")
+        print(f"Draft generated: {dest} ({dest.stat().st_size} bytes); published PDF unchanged.")
 
 
 if __name__ == "__main__":
